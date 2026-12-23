@@ -52,17 +52,17 @@ const PACKAGES=[
     setup:'₹7,999',
     amc:'₹2,999/year',
     service:'School websites',
-    img:'images/school-websites/basic-home.webp',
+    img:'/images/school-websites/basic-home.webp',
     alt:'Basic school website homepage preview',
     gallery:[
-      {src:'images/school-websites/basic-home.webp',title:'Basic homepage'},
-      {src:'images/school-websites/basic-contact.webp',title:'Office hours and contact'}
+      {src:'/images/school-websites/basic-home.webp',title:'Basic homepage'},
+      {src:'/images/school-websites/basic-contact.webp',title:'Office hours and contact'}
     ],
     desc:'Essential mobile-responsive website so parents can find your campus, timings and contact details quickly.',
     included:['Mobile responsive standard layout','Homepage, About & school information','Contact details, office timings & Google Maps','Click-to-call & WhatsApp enquiry button','Static content setup'],
     excluded:'Excludes dynamic notice board, CMS panel, domain/hosting renewals and third-party API fees.',
     demoLabel:'Basic demo',
-    demoHref:'school-basic.html'
+    demoHref:'/demo/school-basic'
   },
   {
     name:'Premium Website',
@@ -71,35 +71,35 @@ const PACKAGES=[
     setup:'₹14,999',
     amc:'₹4,999/year',
     service:'School websites',
-    img:'images/school-websites/premium-home.webp',
+    img:'/images/school-websites/premium-home.webp',
     alt:'Premium school website on laptop and phone',
     gallery:[
-      {src:'images/school-websites/premium-home.webp',title:'Premium homepage on laptop and phone'},
-      {src:'images/school-websites/premium-admissions.webp',title:'Admission enquiry and notices'}
+      {src:'/images/school-websites/premium-home.webp',title:'Premium homepage on laptop and phone'},
+      {src:'/images/school-websites/premium-admissions.webp',title:'Admission enquiry and notices'}
     ],
     desc:'Custom-designed website with online admissions, dynamic notices, gallery, faculty directory and staff editing panel.',
     included:['Everything in Basic Website','Custom premium UI & smooth animations','Online admission enquiry & management','Dynamic notice board, events & gallery','Faculty directory & download centre','Staff CMS panel & SEO configuration'],
     excluded:'Excludes ERP modules, Android app, domain/hosting renewals and SMS/WhatsApp credits.',
     demoLabel:'Premium demo',
-    demoHref:'school.html'
+    demoHref:'/demo/school-premium'
   },
   {
     name:'Website + ERP',
     setup:'₹29,999',
     amc:'₹11,999/year',
     service:'School management',
-    img:'images/custom-projects/website-erp.webp',
+    img:'/images/custom-projects/website-erp.webp',
     alt:'Combined school website and ERP dashboard preview',
     gallery:[
-      {src:'images/custom-projects/website-erp.webp',title:'Website and ERP'},
-      {src:'images/school-erp/admin-dashboard.webp',title:'Admin overview'},
-      {src:'images/school-erp/fee-tracker.webp',title:'Fee collection'}
+      {src:'/images/custom-projects/website-erp.webp',title:'Website and ERP'},
+      {src:'/images/school-erp/admin-dashboard.webp',title:'Admin overview'},
+      {src:'/images/school-erp/fee-tracker.webp',title:'Fee collection'}
     ],
     desc:'Complete school website connected with admin dashboard, attendance, student records, fees, receipts and notices.',
     included:['Premium school website included','Admin dashboard, students, teachers & classes','Attendance marking & monthly reports','Fee collection, partial payments & PDF receipts','Exams, report cards & notice publishing'],
     excluded:'Excludes Android mobile apps, SMS/WhatsApp gateway credits and hardware GPS trackers.',
     demoLabel:'ERP demo',
-    demoHref:'demo/erp/'
+    demoHref:'/demo/erp'
   },
   {
     name:'Website + ERP + Android App',
@@ -108,18 +108,18 @@ const PACKAGES=[
     setup:'₹49,999',
     amc:'₹19,999/year',
     service:'Parent & teacher apps',
-    img:'images/custom-projects/erp-android.webp',
+    img:'/images/custom-projects/erp-android.webp',
     alt:'School ERP connected with Android mobile app preview',
     gallery:[
-      {src:'images/custom-projects/erp-android.webp',title:'ERP and Android app'},
-      {src:'images/school-apps/parent-home.webp',title:'Parent app'},
-      {src:'images/school-apps/teacher-home.webp',title:'Teacher app'}
+      {src:'/images/custom-projects/erp-android.webp',title:'ERP and Android app'},
+      {src:'/images/school-apps/parent-home.webp',title:'Parent app'},
+      {src:'/images/school-apps/teacher-home.webp',title:'Teacher app'}
     ],
     desc:'Everything in Website + ERP plus branded Parent and Teacher Android apps for daily classroom and parent updates.',
     included:['Everything in Website + ERP','Parent App (attendance, fees, homework, results)','Teacher App (attendance, assignments, marks)','Push notifications & homework sync','Transport route preview integration'],
     excluded:'Excludes Google Play Console fee, iOS app build (quoted separately) and SMS/WhatsApp API credits.',
     demoLabel:'Apps showcase',
-    demoHref:'demo/apps/'
+    demoHref:'/demo/apps'
   },
   {
     name:'Fully Customised Solution',
@@ -127,19 +127,19 @@ const PACKAGES=[
     setup:'₹75,000+',
     amc:'Custom maintenance',
     service:'Something else',
-    img:'images/custom-projects/design.webp',
+    img:'/images/custom-projects/design.webp',
     alt:'Custom software interface design concept',
     gallery:[
-      {src:'images/custom-projects/design.webp',title:'Custom interface design'},
-      {src:'images/custom-projects/workspace.webp',title:'Custom software on web and mobile'},
-      {src:'images/school-modules/branding.webp',title:'School identity and stationery'},
-      {src:'images/school-modules/email.webp',title:'School inbox'}
+      {src:'/images/custom-projects/design.webp',title:'Custom interface design'},
+      {src:'/images/custom-projects/workspace.webp',title:'Custom software on web and mobile'},
+      {src:'/images/school-modules/branding.webp',title:'School identity and stationery'},
+      {src:'/images/school-modules/email.webp',title:'School inbox'}
     ],
     desc:'Tailored multi-branch ERPs, custom workflows, iOS + Android apps, third-party integrations, branding and dedicated onboarding.',
     included:['Custom UI/UX discovery & architecture','Tailored modules, roles & third-party APIs','Multi-branch reporting & data migration','Logo, branding & professional email setup','Agreed SLA, support & launch training'],
     excluded:'Final setup cost, hosting infrastructure and annual maintenance are scoped after requirements review.',
     demoLabel:'Open ERP demo',
-    demoHref:'demo/erp/'
+    demoHref:'/demo/erp'
   }
 ];
 
@@ -148,62 +148,62 @@ const OFFERS=[
     {
       title:'School websites',
       desc:'Give parents one place to find admission dates, forms, campus photos and school notices.',
-      thumb:'images/school-websites/premium-home.webp',
+      thumb:'/images/school-websites/premium-home.webp',
       alt:'Premium school website on laptop and phone',
       demoLabel:'Compare Basic & Premium',
       demoHref:'#compare',
       pkg:'Premium Website',
       features:['Basic (₹7,999) and Premium (₹14,999) tiers','Mobile-friendly admissions page with checklists','Dynamic notice board, gallery & faculty directory','Staff login for publishing updates'],
       gallery:[
-        {src:'images/school-websites/premium-home.webp',title:'Premium homepage on laptop and phone'},
-        {src:'images/school-websites/premium-admissions.webp',title:'Admission enquiry and notices'},
-        {src:'images/school-websites/basic-home.webp',title:'Basic homepage'},
-        {src:'images/school-websites/basic-contact.webp',title:'Office hours and contact'},
-        {src:'images/school-gallery/classroom.webp',title:'Classroom'},
-        {src:'images/school-gallery/library.webp',title:'Library'},
-        {src:'images/school-gallery/sports.webp',title:'Sports day'}
+        {src:'/images/school-websites/premium-home.webp',title:'Premium homepage on laptop and phone'},
+        {src:'/images/school-websites/premium-admissions.webp',title:'Admission enquiry and notices'},
+        {src:'/images/school-websites/basic-home.webp',title:'Basic homepage'},
+        {src:'/images/school-websites/basic-contact.webp',title:'Office hours and contact'},
+        {src:'/images/school-gallery/classroom.webp',title:'Classroom'},
+        {src:'/images/school-gallery/library.webp',title:'Library'},
+        {src:'/images/school-gallery/sports.webp',title:'Sports day'}
       ]
     },
     {
       title:'Parent & teacher apps',
       desc:'Share homework, class notices, attendance updates and results directly with families.',
-      thumb:'images/school-apps/parent-home.webp',
+      thumb:'/images/school-apps/parent-home.webp',
       alt:'Parent app preview on Android smartphone',
       demoLabel:'Open apps showcase',
-      demoHref:'demo/apps/',
+      demoHref:'/demo/apps',
       pkg:'Website + ERP + Android App',
       features:['Parent view for attendance, fees, homework & results','Teacher app for attendance marking & assignments','Push notifications and circular alerts','Synced directly with School ERP data'],
       gallery:[
-        {src:'images/school-apps/parent-home.webp',title:'Parent app'},
-        {src:'images/school-apps/parent-homework.webp',title:'Parent homework view'},
-        {src:'images/school-apps/teacher-home.webp',title:'Teacher app'},
-        {src:'images/school-apps/teacher-assignment.webp',title:'Publish an assignment'},
-        {src:'images/school-modules/parent-notice.webp',title:'Parent notification'}
+        {src:'/images/school-apps/parent-home.webp',title:'Parent app'},
+        {src:'/images/school-apps/parent-homework.webp',title:'Parent homework view'},
+        {src:'/images/school-apps/teacher-home.webp',title:'Teacher app'},
+        {src:'/images/school-apps/teacher-assignment.webp',title:'Publish an assignment'},
+        {src:'/images/school-modules/parent-notice.webp',title:'Parent notification'}
       ]
     },
     {
       title:'School management',
       desc:'Keep student records, attendance, fees, receipts, report cards, transport and notices in one place.',
-      thumb:'images/school-erp/admin-dashboard.webp',
+      thumb:'/images/school-erp/admin-dashboard.webp',
       alt:'Meadowbrook School ERP admin dashboard preview',
       demoLabel:'Launch ERP demo',
-      demoHref:'demo/erp/',
+      demoHref:'/demo/erp',
       pkg:'Website + ERP',
       features:['Student directory, teachers & class management','Daily attendance & monthly reports','Fee collection, partial payments & PDF receipts','Exams, report cards, bus tracking & notices'],
       gallery:[
-        {src:'images/school-erp/admin-dashboard.webp',title:'Admin overview'},
-        {src:'images/school-erp/student-directory.webp',title:'Student directory'},
-        {src:'images/school-erp/mark-attendance.webp',title:'Mark attendance'},
-        {src:'images/school-erp/attendance-report.webp',title:'Attendance report'},
-        {src:'images/school-erp/fee-tracker.webp',title:'Fee collection'},
-        {src:'images/school-erp/fee-receipt.webp',title:'Payment receipt'},
-        {src:'images/school-modules/exam-results.webp',title:'Publish results'},
-        {src:'images/school-modules/report-card.webp',title:'Download a report card'},
-        {src:'images/school-modules/bus-tracking.webp',title:'School bus tracking'},
-        {src:'images/school-modules/bus-routes.webp',title:'Manage bus routes'},
-        {src:'images/school-modules/notice-sender.webp',title:'Send a school notice'},
-        {src:'images/school-modules/branding.webp',title:'School identity and stationery'},
-        {src:'images/school-modules/email.webp',title:'School inbox'}
+        {src:'/images/school-erp/admin-dashboard.webp',title:'Admin overview'},
+        {src:'/images/school-erp/student-directory.webp',title:'Student directory'},
+        {src:'/images/school-erp/mark-attendance.webp',title:'Mark attendance'},
+        {src:'/images/school-erp/attendance-report.webp',title:'Attendance report'},
+        {src:'/images/school-erp/fee-tracker.webp',title:'Fee collection'},
+        {src:'/images/school-erp/fee-receipt.webp',title:'Payment receipt'},
+        {src:'/images/school-modules/exam-results.webp',title:'Publish results'},
+        {src:'/images/school-modules/report-card.webp',title:'Download a report card'},
+        {src:'/images/school-modules/bus-tracking.webp',title:'School bus tracking'},
+        {src:'/images/school-modules/bus-routes.webp',title:'Manage bus routes'},
+        {src:'/images/school-modules/notice-sender.webp',title:'Send a school notice'},
+        {src:'/images/school-modules/branding.webp',title:'School identity and stationery'},
+        {src:'/images/school-modules/email.webp',title:'School inbox'}
       ]
     }
   ],
@@ -211,50 +211,50 @@ const OFFERS=[
     {
       title:'Business websites',
       desc:'Show your services, catalogue, opening hours and contact details to new customers.',
-      thumb:'images/business/florist-home.webp',
+      thumb:'/images/business/florist-home.webp',
       alt:'Studio Flora business website homepage preview',
       demoLabel:'Open Studio Flora demo',
-      demoHref:'business.html',
+      demoHref:'/demo/business',
       pkg:'Basic Website',
       features:['Service or product catalogue with category filters','Appointment or enquiry preview forms','WhatsApp and click-to-call integration','Fast mobile-first layouts'],
       gallery:[
-        {src:'images/business/florist-home.webp',title:'Florist homepage'},
-        {src:'images/business/florist-catalogue.webp',title:'Bouquet catalogue'},
-        {src:'images/business-gallery/florist.webp',title:'Flower shop'},
-        {src:'images/business-gallery/bouquet.webp',title:'Bouquet'}
+        {src:'/images/business/florist-home.webp',title:'Florist homepage'},
+        {src:'/images/business/florist-catalogue.webp',title:'Bouquet catalogue'},
+        {src:'/images/business-gallery/florist.webp',title:'Flower shop'},
+        {src:'/images/business-gallery/bouquet.webp',title:'Bouquet'}
       ]
     },
     {
       title:'Custom mobile apps',
       desc:'Let customers book a service, browse updates and track orders straight from their phone.',
-      thumb:'images/business/booking-app.webp',
+      thumb:'/images/business/booking-app.webp',
       alt:'Mobile booking app interface concept',
       demoLabel:'Open software previews',
-      demoHref:'demo/software/',
+      demoHref:'/demo/software',
       pkg:'Fully Customised Solution',
       features:['Booking requests & availability slots','Live order status & reminders','Customer & staff mobile views','Built around your business workflow'],
       gallery:[
-        {src:'images/business/booking-app.webp',title:'Mobile booking'},
-        {src:'images/business/order-tracking.webp',title:'Order tracking'},
-        {src:'images/custom-projects/workspace.webp',title:'Custom software on web and mobile'}
+        {src:'/images/business/booking-app.webp',title:'Mobile booking'},
+        {src:'/images/business/order-tracking.webp',title:'Order tracking'},
+        {src:'/images/custom-projects/workspace.webp',title:'Custom software on web and mobile'}
       ]
     },
     {
       title:'Business software',
       desc:'Track sales, billing, orders and stock — from retail POS to batch expiry alerts at a pharmacy.',
-      thumb:'images/business/pharmacy-stock.webp',
+      thumb:'/images/business/pharmacy-stock.webp',
       alt:'Pharmacy inventory management dashboard concept',
       demoLabel:'Open software previews',
-      demoHref:'demo/software/',
+      demoHref:'/demo/software',
       pkg:'Fully Customised Solution',
       features:['Stock, batch & supplier records','Automated expiry alerts & low-stock flags','Retail POS billing & daily sales reports','Order management dashboard'],
       gallery:[
-        {src:'images/business/pharmacy-stock.webp',title:'Pharmacy inventory'},
-        {src:'images/business/expiry-alerts.webp',title:'Batch expiry alerts'},
-        {src:'images/business/billing.webp',title:'Point of sale and billing'},
-        {src:'images/business/orders.webp',title:'Order management'},
-        {src:'images/business-gallery/pharmacy.webp',title:'Pharmacy'},
-        {src:'images/business-gallery/retail.webp',title:'Retail shop'}
+        {src:'/images/business/pharmacy-stock.webp',title:'Pharmacy inventory'},
+        {src:'/images/business/expiry-alerts.webp',title:'Batch expiry alerts'},
+        {src:'/images/business/billing.webp',title:'Point of sale and billing'},
+        {src:'/images/business/orders.webp',title:'Order management'},
+        {src:'/images/business-gallery/pharmacy.webp',title:'Pharmacy'},
+        {src:'/images/business-gallery/retail.webp',title:'Retail shop'}
       ]
     }
   ]
@@ -266,15 +266,15 @@ const SHOWCASES={
     desc:'Manage admissions, student profiles, attendance, fee payments, receipts and daily summaries in one calm workspace.',
     bullets:['Real-time dashboard metrics & interactive charts','Attendance marking with future-date lock & CSV/PDF export','Partial & full fee collection with printable PDF receipts'],
     ctaLabel:'Launch interactive ERP',
-    ctaHref:'demo/erp/',
+    ctaHref:'/demo/erp',
     secLabel:'Book a free demo',
     items:[
-      {src:'images/school-erp/admin-dashboard.webp',title:'Admin overview'},
-      {src:'images/school-erp/student-directory.webp',title:'Student directory'},
-      {src:'images/school-erp/mark-attendance.webp',title:'Mark attendance'},
-      {src:'images/school-erp/attendance-report.webp',title:'Attendance report'},
-      {src:'images/school-erp/fee-tracker.webp',title:'Fee collection'},
-      {src:'images/school-erp/fee-receipt.webp',title:'Payment receipt'}
+      {src:'/images/school-erp/admin-dashboard.webp',title:'Admin overview'},
+      {src:'/images/school-erp/student-directory.webp',title:'Student directory'},
+      {src:'/images/school-erp/mark-attendance.webp',title:'Mark attendance'},
+      {src:'/images/school-erp/attendance-report.webp',title:'Attendance report'},
+      {src:'/images/school-erp/fee-tracker.webp',title:'Fee collection'},
+      {src:'/images/school-erp/fee-receipt.webp',title:'Payment receipt'}
     ]
   },
   apps:{
@@ -282,15 +282,15 @@ const SHOWCASES={
     desc:'Focused mobile experiences so teachers mark attendance in seconds and parents stay informed about homework, fees and results.',
     bullets:['Parent home for attendance, fees, homework & results','Teacher tools for quick attendance & assignment publishing','Connected to the same live ERP demo data'],
     ctaLabel:'Try interactive apps',
-    ctaHref:'demo/apps/',
+    ctaHref:'/demo/apps',
     secLabel:'Ask about apps',
     service:'Parent & teacher apps',
     pkg:'Website + ERP + Android App',
     items:[
-      {src:'images/school-apps/parent-home.webp',title:'Parent app'},
-      {src:'images/school-apps/parent-homework.webp',title:'Parent homework view'},
-      {src:'images/school-apps/teacher-home.webp',title:'Teacher app'},
-      {src:'images/school-apps/teacher-assignment.webp',title:'Publish an assignment'}
+      {src:'/images/school-apps/parent-home.webp',title:'Parent app'},
+      {src:'/images/school-apps/parent-homework.webp',title:'Parent homework view'},
+      {src:'/images/school-apps/teacher-home.webp',title:'Teacher app'},
+      {src:'/images/school-apps/teacher-assignment.webp',title:'Publish an assignment'}
     ]
   },
   modules:{
@@ -298,19 +298,19 @@ const SHOWCASES={
     desc:'Add specialised modules as your school grows — from report cards and bus routes to parent notifications and school identity.',
     bullets:['Examination results & downloadable A4 report cards','Bus route directory & simulated live tracking','Instant notices, branding stationery & school email'],
     ctaLabel:'Explore modules in ERP',
-    ctaHref:'demo/erp/#exams',
+    ctaHref:'/demo/erp#exams',
     secLabel:'Discuss modules',
     service:'School management',
     pkg:'Website + ERP',
     items:[
-      {src:'images/school-modules/exam-results.webp',title:'Publish results'},
-      {src:'images/school-modules/report-card.webp',title:'Download a report card'},
-      {src:'images/school-modules/bus-tracking.webp',title:'School bus tracking'},
-      {src:'images/school-modules/bus-routes.webp',title:'Manage bus routes'},
-      {src:'images/school-modules/parent-notice.webp',title:'Parent notification'},
-      {src:'images/school-modules/notice-sender.webp',title:'Send a school notice'},
-      {src:'images/school-modules/branding.webp',title:'School identity and stationery'},
-      {src:'images/school-modules/email.webp',title:'School inbox'}
+      {src:'/images/school-modules/exam-results.webp',title:'Publish results'},
+      {src:'/images/school-modules/report-card.webp',title:'Download a report card'},
+      {src:'/images/school-modules/bus-tracking.webp',title:'School bus tracking'},
+      {src:'/images/school-modules/bus-routes.webp',title:'Manage bus routes'},
+      {src:'/images/school-modules/parent-notice.webp',title:'Parent notification'},
+      {src:'/images/school-modules/notice-sender.webp',title:'Send a school notice'},
+      {src:'/images/school-modules/branding.webp',title:'School identity and stationery'},
+      {src:'/images/school-modules/email.webp',title:'School inbox'}
     ]
   },
   business:{
@@ -318,19 +318,19 @@ const SHOWCASES={
     desc:'Practical tools for local businesses — online catalogues, booking apps, pharmacy batch tracking, retail POS billing and orders.',
     bullets:['Pharmacy stock & near-expiry batch alert previews','Fast retail billing, POS & order management screens','Booking app & customer order tracking concepts'],
     ctaLabel:'Open software previews',
-    ctaHref:'demo/software/',
+    ctaHref:'/demo/software',
     secLabel:'Request custom quote',
     service:'Business software',
     pkg:'Fully Customised Solution',
     items:[
-      {src:'images/business/pharmacy-stock.webp',title:'Pharmacy inventory'},
-      {src:'images/business/expiry-alerts.webp',title:'Batch expiry alerts'},
-      {src:'images/business/billing.webp',title:'Point of sale and billing'},
-      {src:'images/business/orders.webp',title:'Order management'},
-      {src:'images/business/booking-app.webp',title:'Mobile booking'},
-      {src:'images/business/order-tracking.webp',title:'Order tracking'},
-      {src:'images/business-gallery/pharmacy.webp',title:'Pharmacy'},
-      {src:'images/business-gallery/retail.webp',title:'Retail shop'}
+      {src:'/images/business/pharmacy-stock.webp',title:'Pharmacy inventory'},
+      {src:'/images/business/expiry-alerts.webp',title:'Batch expiry alerts'},
+      {src:'/images/business/billing.webp',title:'Point of sale and billing'},
+      {src:'/images/business/orders.webp',title:'Order management'},
+      {src:'/images/business/booking-app.webp',title:'Mobile booking'},
+      {src:'/images/business/order-tracking.webp',title:'Order tracking'},
+      {src:'/images/business-gallery/pharmacy.webp',title:'Pharmacy'},
+      {src:'/images/business-gallery/retail.webp',title:'Retail shop'}
     ]
   }
 };
@@ -450,7 +450,7 @@ const CMP={
     amc:'₹2,999/year maintenance',
     sub:'Best for schools needing a clean online presence.',
     demoLabel:'View Basic Demo',
-    demoHref:'school-basic.html',
+    demoHref:'/demo/school-basic',
     items:[
       ['Mobile responsive design',false],
       ['Standard website layout',false],
@@ -461,8 +461,8 @@ const CMP={
       ['Static content setup',false]
     ],
     gallery:[
-      {src:'images/school-websites/basic-home.webp',title:'Basic homepage'},
-      {src:'images/school-websites/basic-contact.webp',title:'Office hours and contact'}
+      {src:'/images/school-websites/basic-home.webp',title:'Basic homepage'},
+      {src:'/images/school-websites/basic-contact.webp',title:'Office hours and contact'}
     ]
   },
   premium:{
@@ -472,7 +472,7 @@ const CMP={
     amc:'₹4,999/year maintenance',
     sub:'Everything in Basic, plus dynamic admissions & editing.',
     demoLabel:'View Premium Demo',
-    demoHref:'school.html',
+    demoHref:'/demo/school-premium',
     items:[
       ['Everything included in Basic Website',false],
       ['Custom premium UI design',true],
@@ -484,8 +484,8 @@ const CMP={
       ['Advanced animations & SEO configuration',true]
     ],
     gallery:[
-      {src:'images/school-websites/premium-home.webp',title:'Premium homepage on laptop and phone'},
-      {src:'images/school-websites/premium-admissions.webp',title:'Admission enquiry and notices'}
+      {src:'/images/school-websites/premium-home.webp',title:'Premium homepage on laptop and phone'},
+      {src:'/images/school-websites/premium-admissions.webp',title:'Admission enquiry and notices'}
     ]
   }
 };

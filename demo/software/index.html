@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Business Software Previews | Creation Labz Demo</title>
-<link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../../style.css">
-<link rel="stylesheet" href="../../assets/lightbox.css">
-<script defer src="../../assets/demo-dates.js"></script>
-<script defer src="../../assets/lightbox.js"></script>
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/lightbox.css">
+<script defer src="/assets/demo-dates.js"></script>
+<script defer src="/assets/lightbox.js"></script>
 <style>
 body{background:#f5f7fb}
 .demo-bar{background:#0a1025;color:#fff;font-size:.82rem;position:sticky;top:0;z-index:20}
@@ -36,9 +36,9 @@ th{background:#f5f7fc;font-size:.74rem;text-transform:uppercase;color:#545d6e}
 <div class="demo-bar"><div class="wrap">
   <span><strong>DEMO MODE</strong> · Interactive business software concepts</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a href="../../business.html">Studio Flora Demo</a>
-    <a href="../erp/">School ERP Demo</a>
-    <a href="../../index.html">Back to Creation Labz</a>
+    <a href="/demo/business">Studio Flora Demo</a>
+    <a href="/demo/erp">School ERP Demo</a>
+    <a href="/#business-demo">Back to Creation Labz</a>
   </div>
 </div></div>
 
@@ -88,13 +88,23 @@ document.addEventListener('DOMContentLoaded',()=>{
     {id:'orders',label:'Order Management'},
     {id:'apps',label:'Custom Business Apps'}
   ];
-  let active='pharmacy', lowOnly=false;
+  let active=TABS.some(t=>t.id===location.hash.slice(1))?location.hash.slice(1):'pharmacy', lowOnly=false;
 
+  function setTab(id,fromPop){
+    if(!TABS.some(t=>t.id===id)) id='pharmacy';
+    active=id;
+    if(!fromPop&&location.hash!=='#'+id) history.pushState(null,'','#'+id);
+    renderTabs();renderBody();
+  }
   function renderTabs(){
     const el=document.getElementById('sw-tabs');
     el.innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t.id===active}" data-t="${t.id}">${t.label}</button>`).join('');
-    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.t;renderTabs();renderBody();});
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
   }
+  window.addEventListener('hashchange',()=>{
+    const h=location.hash.slice(1)||'pharmacy';
+    if(TABS.some(t=>t.id===h)&&h!==active) setTab(h,true);
+  });
 
   function renderBody(){
     const box=document.getElementById('sw-body');
@@ -113,9 +123,9 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`;
       box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
-        {src:'../../images/business/pharmacy-stock.webp',title:'Pharmacy inventory'},
-        {src:'../../images/business-gallery/pharmacy.webp',title:'Pharmacy counter'},
-        {src:'../../images/business-gallery/retail.webp',title:'Retail shop'}
+        {src:'/images/business/pharmacy-stock.webp',title:'Pharmacy inventory'},
+        {src:'/images/business-gallery/pharmacy.webp',title:'Pharmacy counter'},
+        {src:'/images/business-gallery/retail.webp',title:'Retail shop'}
       ],{label:'Pharmacy previews'}));
       box.querySelector('#tog-low').onclick=()=>{lowOnly=!lowOnly;renderBody();};
     }else if(active==='expiry'){
@@ -131,8 +141,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`;
       box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
-        {src:'../../images/business/expiry-alerts.webp',title:'Batch expiry alerts'},
-        {src:'../../images/business/pharmacy-stock.webp',title:'Pharmacy inventory'}
+        {src:'/images/business/expiry-alerts.webp',title:'Batch expiry alerts'},
+        {src:'/images/business/pharmacy-stock.webp',title:'Pharmacy inventory'}
       ],{label:'Expiry alert previews'}));
     }else if(active==='pos'){
       const sub=POS_ITEMS.reduce((a,x)=>a+x.price*x.qty,0);
@@ -152,8 +162,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`;
       box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
-        {src:'../../images/business/billing.webp',title:'Point of sale and billing'},
-        {src:'../../images/business-gallery/retail.webp',title:'Retail counter'}
+        {src:'/images/business/billing.webp',title:'Point of sale and billing'},
+        {src:'/images/business-gallery/retail.webp',title:'Retail counter'}
       ],{label:'POS previews'}));
       box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;POS_ITEMS[i].qty=Math.max(0,POS_ITEMS[i].qty-1);renderBody();});
       box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{POS_ITEMS[+b.dataset.p].qty++;renderBody();});
@@ -170,8 +180,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`;
       box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
-        {src:'../../images/business/orders.webp',title:'Order management'},
-        {src:'../../images/business/order-tracking.webp',title:'Order tracking'}
+        {src:'/images/business/orders.webp',title:'Order management'},
+        {src:'/images/business/order-tracking.webp',title:'Order tracking'}
       ],{label:'Order management previews'}));
       box.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{
         const o=ORDERS[+b.dataset.os];
@@ -194,10 +204,10 @@ document.addEventListener('DOMContentLoaded',()=>{
         </div>
       </div>`;
       box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
-        {src:'../../images/business/booking-app.webp',title:'Mobile booking'},
-        {src:'../../images/business/order-tracking.webp',title:'Order tracking'},
-        {src:'../../images/custom-projects/workspace.webp',title:'Custom software on web and mobile'},
-        {src:'../../images/custom-projects/design.webp',title:'Custom interface design'}
+        {src:'/images/business/booking-app.webp',title:'Mobile booking'},
+        {src:'/images/business/order-tracking.webp',title:'Order tracking'},
+        {src:'/images/custom-projects/workspace.webp',title:'Custom software on web and mobile'},
+        {src:'/images/custom-projects/design.webp',title:'Custom interface design'}
       ],{label:'Custom app previews'}));
     }
   }

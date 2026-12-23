@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Studio Flora — Business Website Demo | Creation Labz</title>
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="assets/lightbox.css">
-<script defer src="assets/demo-dates.js"></script>
-<script defer src="assets/lightbox.js"></script>
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/lightbox.css">
+<script defer src="/assets/demo-dates.js"></script>
+<script defer src="/assets/lightbox.js"></script>
 <style>
 :root{--ink:#251f4d;--blue:#3c3384;--muted:#565175;--edge:#d9d4ec;--soft:#f5f3fc;scroll-padding-top:78px}
 h1,h2,h3,.shopname{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:400}
@@ -48,8 +48,8 @@ h1,h2,h3,.shopname{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:4
 <div class="banner"><div class="wrap">
   <span><strong>DEMO MODE</strong> · Fictional business website (Studio Flora)</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a href="demo/software/">Business Software Previews</a>
-    <a href="index.html#business-demo">Back to Creation Labz</a>
+    <a href="/demo/software">Business Software Previews</a>
+    <a href="/#business-demo">Back to Creation Labz</a>
   </div>
 </div></div>
 
@@ -68,7 +68,7 @@ h1,h2,h3,.shopname{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:4
         <a class="btn light" href="#track" style="background:transparent;color:#fff;border-color:#ffffff55;min-height:46px;padding:0 18px">Track order</a>
       </div>
     </div>
-    <img src="images/business-gallery/florist.webp" alt="Florist arranging flowers inside Studio Flora" width="750" height="500">
+    <img src="/images/business-gallery/florist.webp" alt="Florist arranging flowers inside Studio Flora" width="750" height="500">
   </section>
 
   <section id="catalogue" class="wrap block">
@@ -144,8 +144,8 @@ h1,h2,h3,.shopname{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:4
 <footer class="wrap" style="color:var(--ink);justify-content:space-between">
   <span>© <span data-year></span> Studio Flora (Fictional Demo by Creation Labz)</span>
   <div style="display:flex;gap:18px;flex-wrap:wrap">
-    <a href="demo/software/" style="text-decoration:underline">Software Previews</a>
-    <a href="index.html" style="text-decoration:underline">Creation Labz</a>
+    <a href="/demo/software" style="text-decoration:underline">Software Previews</a>
+    <a href="/" style="text-decoration:underline">Creation Labz</a>
   </div>
 </footer>
 
@@ -155,12 +155,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   const bd=document.getElementById('book-date'); bd.min=today; bd.value=D.addDaysISO(today,2);
 
   const PRODUCTS=[
-    {name:'Marigold & Rose Hand-Tied Bouquet',cat:'Bouquets',price:950,img:'images/business-gallery/bouquet.webp',desc:'Freshly wrapped seasonal stems tied with jute ribbon for everyday gifting.'},
-    {name:'Sunlit Lily Celebration Bouquet',cat:'Bouquets',price:1450,img:'images/business-gallery/florist.webp',desc:'White lilies, pastel roses and eucalyptus arranged for birthdays and dinners.'},
-    {name:'Artisanal Gift Hamper',cat:'Hampers',price:2200,img:'images/business/florist-catalogue.webp',desc:'Mini flower wrap paired with hand-poured candle and greeting card.'},
-    {name:'Weekly Café Stem Subscription',cat:'Subscriptions',price:3200,img:'images/business/florist-home.webp',desc:'Four fresh vase refreshes every month tailored to your table palette.'},
-    {name:'Wedding & Festive Styling',cat:'Events',price:18000,img:'images/business-gallery/bouquet.webp',desc:'Custom mandap, entrance and table florals planned from your moodboard.'},
-    {name:'Corporate Desk Florals',cat:'Subscriptions',price:4800,img:'images/business-gallery/florist.webp',desc:'Weekly reception blooms with complimentary ceramic vase rotation.'}
+    {name:'Marigold & Rose Hand-Tied Bouquet',cat:'Bouquets',price:950,img:'/images/business-gallery/bouquet.webp',desc:'Freshly wrapped seasonal stems tied with jute ribbon for everyday gifting.'},
+    {name:'Sunlit Lily Celebration Bouquet',cat:'Bouquets',price:1450,img:'/images/business-gallery/florist.webp',desc:'White lilies, pastel roses and eucalyptus arranged for birthdays and dinners.'},
+    {name:'Artisanal Gift Hamper',cat:'Hampers',price:2200,img:'/images/business/florist-catalogue.webp',desc:'Mini flower wrap paired with hand-poured candle and greeting card.'},
+    {name:'Weekly Café Stem Subscription',cat:'Subscriptions',price:3200,img:'/images/business/florist-home.webp',desc:'Four fresh vase refreshes every month tailored to your table palette.'},
+    {name:'Wedding & Festive Styling',cat:'Events',price:18000,img:'/images/business-gallery/bouquet.webp',desc:'Custom mandap, entrance and table florals planned from your moodboard.'},
+    {name:'Corporate Desk Florals',cat:'Subscriptions',price:4800,img:'/images/business-gallery/florist.webp',desc:'Weekly reception blooms with complimentary ceramic vase rotation.'}
   ];
 
   let activeCat='All';
@@ -216,10 +216,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('track-form').onsubmit=e=>{e.preventDefault();renderTrack(document.getElementById('track-in').value);};
 
   document.getElementById('sf-gallery').appendChild(CLGallery.createCarousel([
-    {src:'images/business/florist-home.webp',title:'Florist homepage'},
-    {src:'images/business/florist-catalogue.webp',title:'Bouquet catalogue'},
-    {src:'images/business-gallery/bouquet.webp',title:'Seasonal bouquet'},
-    {src:'images/business-gallery/florist.webp',title:'Flower shop'}
+    {src:'/images/business/florist-home.webp',title:'Florist homepage'},
+    {src:'/images/business/florist-catalogue.webp',title:'Bouquet catalogue'},
+    {src:'/images/business-gallery/bouquet.webp',title:'Seasonal bouquet'},
+    {src:'/images/business-gallery/florist.webp',title:'Flower shop'}
   ],{label:'Studio Flora website previews'}));
 
   const updates=[

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Parent &amp; Teacher Apps Showcase | Creation Labz Demo</title>
-<link rel="icon" href="../../logo.png">
-<link rel="stylesheet" href="../../style.css">
-<link rel="stylesheet" href="../../assets/lightbox.css">
-<script defer src="../../assets/demo-dates.js"></script>
-<script defer src="../../assets/demo-store.js"></script>
-<script defer src="../../assets/lightbox.js"></script>
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/lightbox.css">
+<script defer src="/assets/demo-dates.js"></script>
+<script defer src="/assets/demo-store.js"></script>
+<script defer src="/assets/lightbox.js"></script>
 <style>
 body{background:#f5f7fb}
 .demo-bar{background:#0a1025;color:#fff;font-size:.82rem;position:sticky;top:0;z-index:20}
@@ -51,9 +51,9 @@ body{background:#f5f7fb}
 <div class="demo-bar"><div class="wrap">
   <span><strong>DEMO MODE</strong> · Live data synced with School ERP</span>
   <div style="display:flex;gap:14px;flex-wrap:wrap">
-    <a href="../erp/">Open ERP</a>
-    <a href="../../school.html">School Website</a>
-    <a href="../../index.html">Back to Creation Labz</a>
+    <a href="/demo/erp">Open ERP</a>
+    <a href="/demo/school-premium">School Website</a>
+    <a href="/#demo">Back to Creation Labz</a>
   </div>
 </div></div>
 
@@ -77,8 +77,8 @@ body{background:#f5f7fb}
         <h3>Try it with the ERP</h3>
         <p style="margin-top:6px">Mark attendance or post a notice inside the ERP, then switch back here to see it update instantaneously.</p>
         <div class="actions">
-          <a class="btn" href="../erp/">Launch School ERP</a>
-          <a class="btn light" href="../../index.html#pricing">View App Package (₹49,999)</a>
+          <a class="btn" href="/demo/erp">Launch School ERP</a>
+          <a class="btn light" href="/#pricing">View App Package (₹49,999)</a>
         </div>
       </div>
     </div>
@@ -87,7 +87,7 @@ body{background:#f5f7fb}
 
 <footer class="wrap" style="border-top:1px solid #e2e6f0;color:#545d6e;justify-content:space-between">
   <span>© <span data-year></span> Creation Labz · Illustrative app preview</span>
-  <a href="../../index.html" style="text-decoration:underline;color:#213dff">Visit Creation Labz</a>
+  <a href="/" style="text-decoration:underline;color:#213dff">Visit Creation Labz</a>
 </footer>
 
 <script>
@@ -101,13 +101,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     const gc=document.getElementById('gallery-card');
     const items=mode==='parent'
       ? [
-          {src:'../../images/school-apps/parent-home.webp',title:'Parent app'},
-          {src:'../../images/school-apps/parent-homework.webp',title:'Parent homework view'},
-          {src:'../../images/school-modules/parent-notice.webp',title:'Parent notification'}
+          {src:'/images/school-apps/parent-home.webp',title:'Parent app'},
+          {src:'/images/school-apps/parent-homework.webp',title:'Parent homework view'},
+          {src:'/images/school-modules/parent-notice.webp',title:'Parent notification'}
         ]
       : [
-          {src:'../../images/school-apps/teacher-home.webp',title:'Teacher app'},
-          {src:'../../images/school-apps/teacher-assignment.webp',title:'Publish an assignment'}
+          {src:'/images/school-apps/teacher-home.webp',title:'Teacher app'},
+          {src:'/images/school-apps/teacher-assignment.webp',title:'Publish an assignment'}
         ];
     gc.innerHTML=`<h2>${mode==='parent'?'Parent App':'Teacher App'} screens</h2><p>${mode==='parent'?'Track attendance, homework, exam results, fees, notices and school bus route ETA.':'Quick daily attendance marking, assignment publishing and class summaries.'}</p><div id="app-car"></div>`;
     gc.querySelector('#app-car').appendChild(CLGallery.createCarousel(items,{label:'Mobile concept gallery'}));
@@ -226,8 +226,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     document.getElementById('tab-teacher').setAttribute('aria-selected',String(mode==='teacher'));
     if(mode==='parent') renderParent();else renderTeacher();
   }
-  document.getElementById('tab-parent').onclick=()=>{mode='parent';history.replaceState(null,'','#parent');renderGallery();renderPhone();};
-  document.getElementById('tab-teacher').onclick=()=>{mode='teacher';history.replaceState(null,'','#teacher');renderGallery();renderPhone();};
+  document.getElementById('tab-parent').onclick=()=>{mode='parent';if(location.hash!=='#parent')history.pushState(null,'','#parent');renderGallery();renderPhone();};
+  document.getElementById('tab-teacher').onclick=()=>{mode='teacher';if(location.hash!=='#teacher')history.pushState(null,'','#teacher');renderGallery();renderPhone();};
+  window.addEventListener('hashchange',()=>{
+    const next=location.hash==='#teacher'?'teacher':'parent';
+    if(next!==mode){mode=next;renderGallery();renderPhone();}
+  });
   renderGallery();
   renderPhone();
   S.subscribe(renderPhone);

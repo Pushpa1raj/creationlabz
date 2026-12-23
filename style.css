@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(400.woff);font-display:swap}@font-face{font-family:Inter;src:url(700.woff);font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/400.woff);font-display:swap}@font-face{font-family:Inter;src:url(/700.woff);font-weight:700;font-display:swap}
 :root{--ink:#0a0c14;--blue:#213dff;--soft:#f5f7fb;--muted:#545d6e;--edge:#dee2ec;--pad:clamp(22px,6.4vw,112px);font-family:Inter,Arial,sans-serif;color:var(--ink);scroll-behavior:smooth;scroll-padding-top:80px}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{border:0;padding:0;background:none;cursor:pointer}a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}:focus-visible{outline:3px solid #6987ff;outline-offset:4px}img{display:block;max-width:100%;height:auto}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap{width:min(calc(100% - var(--pad)*2),1248px);margin-inline:auto}

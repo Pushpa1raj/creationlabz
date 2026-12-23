@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/erp", "destination": "/demo/erp", "permanent": true },
+    { "source": "/erp/", "destination": "/demo/erp", "permanent": true },
+    { "source": "/apps", "destination": "/demo/apps", "permanent": true },
+    { "source": "/apps/", "destination": "/demo/apps", "permanent": true },
+    { "source": "/software", "destination": "/demo/software", "permanent": true },
+    { "source": "/software/", "destination": "/demo/software", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/demo/erp", "destination": "/demo/erp/index.html" },
     { "source": "/demo/apps", "destination": "/demo/apps/index.html" },

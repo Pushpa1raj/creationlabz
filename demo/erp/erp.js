@@ -110,10 +110,10 @@
     });
   }
 
-  function go(mod){
+  function go(mod,fromPop){
     if(!MODULES.some(m=>m.id===mod)) mod='dashboard';
     UI.mod=mod;
-    history.replaceState(null,'','#'+mod);
+    if(!fromPop&&location.hash!=='#'+mod) history.pushState(null,'','#'+mod);
     $('#sidebar').classList.remove('open');
     $('#sb-backdrop').classList.remove('open');
     renderSidebar();
@@ -335,7 +335,7 @@
     $('#qa-stu').onclick=()=>openStudentModal(null);
     view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
     view.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>openReceipt(b.dataset.pr));
-    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'Admin overview concept'}],0));
+    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'Admin overview concept'}],0));
     bindTips(view);
   }
 
@@ -400,7 +400,7 @@
       showModal(`<h3>Delete student record?</h3><p style="font-size:13.5px;color:#545d6e;margin-bottom:16px">Remove <strong>${esc(target.name)}</strong> (${esc(target.admNo)}) and their demo fee/attendance records?</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec" data-close>Cancel</button><button class="btn danger" id="confirm-del">Delete</button></div>`);
       $('#confirm-del').onclick=()=>{S.deleteStudent(target.id);closeModal();toast('Student deleted.');renderView();};
     });
-    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'Student directory concept'}],0));
+    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'Student directory concept'}],0));
   }
 
   function renderTeachers(view,actions){
@@ -539,7 +539,7 @@
       <table><thead><tr><th>Roll</th><th>Student</th><th>Admission No</th><th>Status</th></tr></thead><tbody>
       ${students.map(s=>`<tr><td>${esc(s.rollNo)}</td><td>${esc(s.name)}</td><td>${esc(s.admNo)}</td><td>${UI.attDraft[s.id]==='A'?'Absent':UI.attDraft[s.id]==='L'?'Leave':'Present'}</td></tr>`).join('')}
       </tbody></table><div class="ft"><span>Generated ${D.formatLongDate(today)}</span><span>Meadowbrook ERP Demo</span></div>`);
-    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'Attendance module concept'}],0));
+    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'Attendance module concept'}],0));
     bindTips(view);
   }
 
@@ -612,8 +612,8 @@
     };
     view.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>openPayModal(b.dataset.pay));
     view.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>openReceipt(b.dataset.pr));
-    actions.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'Fee tracker concept'}],0));
-    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'Fee receipt concept'}],0));
+    actions.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'Fee tracker concept'}],0));
+    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'Fee receipt concept'}],0));
     bindTips(view);
   }
 
@@ -673,7 +673,7 @@
       };
     });
     view.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>openReportCard(ex.id,b.dataset.rc));
-    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'Examination module concept'}],0));
+    view.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'Examination module concept'}],0));
   }
 
   function renderHomework(view,actions){
@@ -712,7 +712,7 @@
   function renderNotices(view,actions){
     actions.innerHTML=`<button class="btn sec" data-preview="images/school-modules/notice-sender.webp">Concept UI</button><button class="btn" id="new-n">+ New notice</button>`;
     const st=S.get();
-    view.innerHTML=`<div class="card"><p style="font-size:13px;color:#545d6e;margin-bottom:12px">Published notices automatically appear on the <a href="../../school.html#notices" style="color:#213dff;text-decoration:underline">Premium School Website Demo</a> and Parent App. Publication dates are capped at today.</p>
+    view.innerHTML=`<div class="card"><p style="font-size:13px;color:#545d6e;margin-bottom:12px">Published notices automatically appear on the <a href="/demo/school-premium#notices" style="color:#213dff;text-decoration:underline">Premium School Website Demo</a> and Parent App. Publication dates are capped at today.</p>
       <div class="tbl-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
       ${st.notices.map(n=>`<tr>
         <td><strong>${esc(n.title)}</strong><div style="font-size:12px;color:#545d6e">${esc(n.audience)}</div></td>
@@ -746,7 +746,7 @@
     $('#new-n').onclick=()=>openN(null);
     view.querySelectorAll('[data-ne]').forEach(b=>b.onclick=()=>openN(st.notices.find(n=>n.id===b.dataset.ne)));
     view.querySelectorAll('[data-nd]').forEach(b=>b.onclick=()=>{S.deleteNotice(b.dataset.nd);toast('Notice deleted.');renderView();});
-    actions.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'Send a school notice concept'}],0));
+    actions.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'Send a school notice concept'}],0));
   }
 
   function renderTransport(view,actions){
@@ -763,7 +763,7 @@
       </article>`;
     }).join('')}</div>`;
     $('#sim-step').onclick=()=>{S.stepBusPositions();toast('Simulated bus GPS positions updated.');renderView();};
-    actions.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'../../'+b.dataset.preview,title:'School bus tracking concept'},{src:'../../images/school-modules/bus-routes.webp',title:'Manage bus routes concept'}],0));
+    actions.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>G.openLightbox([{src:'/'+b.dataset.preview,title:'School bus tracking concept'},{src:'/images/school-modules/bus-routes.webp',title:'Manage bus routes concept'}],0));
   }
 
   function renderReports(view,actions){
@@ -837,8 +837,8 @@
       $('#sb-backdrop').classList.remove('open');
     };
     window.addEventListener('hashchange',()=>{
-      const h=location.hash.replace('#','');
-      if(MODULES.some(m=>m.id===h)&&h!==UI.mod) go(h);
+      const h=location.hash.replace('#','')||'dashboard';
+      if(MODULES.some(m=>m.id===h)&&h!==UI.mod) go(h,true);
     });
     renderSidebar();
     renderView();
