@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Studio Flora | Creation Labz demo</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<style>
+:root{--ink:#251f4d;--blue:#3c3384;--muted:#565175;--edge:#d9d4ec;--soft:#f5f3fc;scroll-padding-top:75px}
+h1,h2,h3,.shopname{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400}
+.banner{background:#11162d;color:white;padding:12px 0;font-size:.9rem;position:sticky;top:0;z-index:3}
+.banner div,.shopnav,.shopnav div{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.banner a{text-decoration:underline;text-underline-offset:4px}
+.shopnav{padding:26px 0}.shopname{font-size:1.8rem}.shopnav div{gap:30px}
+.cover{background:#2b2459;color:white;overflow:hidden;display:grid;grid-template-columns:45% 55%;border-radius:22px}
+.cover div{padding:clamp(32px,4vw,66px);align-self:center}
+.cover img{height:100%;width:100%;object-fit:cover;object-position:center 22%}.cover h1{font-size:clamp(3rem,5vw,5.3rem);text-wrap:balance;line-height:1.03}.cover p{color:#e7e4f8;margin:20px 0 26px}
+.cover .btn{background:#e9e5ff;color:var(--ink)}.split{align-items:start;gap:6%}.block{padding-block:70px}h2{font-size:clamp(2.25rem,3.4vw,3.5rem)}h3{font-size:1.7rem}
+details{padding-block:17px}details:first-child{padding-top:12px}.notice{display:block;font-size:.87rem;font-weight:bold;color:#5447a6;margin-bottom:8px}
+#book{padding:28px;background:white;border-radius:18px}
+li{padding-bottom:12px;line-height:1.6}ul{padding-left:21px}#services .btn:hover{background:#272060}footer{color:var(--ink);justify-content:space-between}footer a{text-decoration:underline}
+@media(max-width:840px){.cover{grid-template-columns:1fr}.cover img{aspect-ratio:1.7}.shopnav{align-items:start;gap:14px;flex-direction:column}.shopnav div:not(.shopname){font-size:.95rem;gap:18px}.split{gap:26px}.block{padding-block:42px}.banner{font-size:.81rem}.banner a{white-space:nowrap}.cover div{padding:27px}.cover h1{font-size:2.8rem}#book{padding:20px}}
+</style></head>
+<body>
+<div class="banner"><div class="wrap"><span>Fictional business demo</span><a href="index.html#business-demo">Back to Creation Labz</a></div></div>
+<main>
+<div class="wrap shopnav"><div class="shopname">Studio Flora</div><div><a href="#updates">Updates</a><a href="#services">Services</a><a href="#book">Book</a></div></div>
+<section class="cover wrap"><div><h1>Flowers for every occasion.</h1><p>Browse our arrangements, check store timings and request a custom bouquet or event booking.</p><a class="btn" href="#services">Explore services</a></div><img src="studio.jpg" alt="Florist holding a freshly wrapped bouquet inside Studio Flora" width="1248" height="832"></section>
+<section class="wrap split block" id="updates"><h2>Latest updates</h2><div>
+<details open><summary><span><span class="notice">8 January 2027</span>Same-day bouquet delivery window</span></summary><p>Order before 2 pm for same-day delivery across Kolkata. Evening hand-tied bouquets are also available for walk-in pickup at the studio.</p></details>
+<details><summary><span><span class="notice">5 January 2027</span>Wedding &amp; event bookings open</span></summary><p>Reserve a floral consultation for spring weddings, receptions and intimate gatherings. Bring colour swatches or venue photos to plan the palette together.</p></details>
+<details><summary><span><span class="notice">2 January 2027</span>Studio opening hours</span></summary><p>We’re open Tuesday to Sunday from 10 am to 8 pm. Closed on Mondays for fresh market sourcing and prep.</p></details></div></section>
+<section id="services" class="soft"><div class="wrap block split"><div><h2>Popular services</h2><p>Choose from everyday arrangements or plan a custom order with our florists.</p><ul><li>Seasonal hand-tied bouquets</li><li>Birthday and anniversary hampers</li><li>Weekly office and café stems</li><li>Wedding and festive floral styling</li></ul><p>Pickup and consultations are open Tuesday to Sunday, 10 am to 8 pm.</p></div>
+<div id="book"><h3>Booking enquiry</h3><p style="font-size:.94rem;margin-top:10px">Use sample details only. This form sends and saves nothing.</p>
+<form><label>Your name<input required name="customer" maxlength="60" placeholder="Sample customer" pattern=".*\S.*" autocomplete="off"></label>
+<label>Service<select name="service"><option>Seasonal hand-tied bouquet</option><option>Birthday or anniversary hamper</option><option>Weekly office or café stems</option><option>Wedding or event styling</option></select></label>
+<label>Sample mobile number<input name="phone" type="tel" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="0000000000" autocomplete="off"></label>
+<button class="btn">Preview booking</button></form>
+<div id="preview" hidden><p aria-live="polite" style="margin:20px 0;overflow-wrap:anywhere"></p><button class="btn">Edit details</button></div></div>
+</div></section></main>
+<footer class="wrap"><span>Sample website by Creation Labz</span><a href="index.html">Visit Creation Labz</a></footer>
+<script>
+const f=document.querySelector('form'),view=document.querySelector('#preview');
+f.onsubmit=e=>{e.preventDefault();const fields=new FormData(f);view.hidden=false;f.hidden=true;view.querySelector('p').textContent=fields.get('customer')+' requested '+fields.get('service').toLowerCase()+'. Studio Flora would call the number ending in '+fields.get('phone').slice(-4)+'. This is a preview only.';view.querySelector('button').focus()};
+view.querySelector('button').onclick=()=>{view.hidden=true;f.hidden=false;f.elements.customer.focus()};
+</script></body></html>

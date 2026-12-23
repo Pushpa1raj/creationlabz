@@ -1,8 +1,37 @@
+const CONTACT={
+ phone:'+916200232995',
+ whatsapp:'916200232995',
+ whatsappMessage:"Hi Creation Labz! I'm interested in your website and app development services. I'd like to discuss my requirements."
+};
+const waUrl='https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent(CONTACT.whatsappMessage);
+document.querySelectorAll('[data-call]').forEach(a=>a.href='tel:'+CONTACT.phone);
+document.querySelectorAll('[data-whatsapp]').forEach(a=>a.href=waUrl);
 const $=s=>document.querySelector(s);
 const menu=$('#menu'),nav=$('nav'),modal=$('#modal'),content=$('#content');
-function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+const desktopMq=window.matchMedia('(min-width:841px)');
+const reducedMq=window.matchMedia('(prefers-reduced-motion:reduce)');
+function toggle(open){
+ const next=Boolean(open)&&!desktopMq.matches;
+ nav.classList.toggle('open',next);
+ document.documentElement.classList.toggle('menu-open',next);
+ menu.setAttribute('aria-expanded',next);
+ menu.setAttribute('aria-label',next?'Close menu':'Menu');
+}
 menu.onclick=()=>toggle(!nav.classList.contains('open'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
+$('.brand').addEventListener('click',()=>{if(nav.classList.contains('open'))toggle(false)});
+nav.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
+ if(!nav.classList.contains('open'))return;
+ const href=link.getAttribute('href'),target=document.querySelector(href);
+ if(!target)return;
+ e.preventDefault();
+ toggle(false);
+ requestAnimationFrame(()=>{
+  target.scrollIntoView({behavior:reducedMq.matches?'auto':'smooth'});
+  history.replaceState(null,'',href);
+ });
+}));
+desktopMq.addEventListener('change',e=>{if(e.matches)toggle(false)});
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!menu.contains(e.target)&&!nav.contains(e.target))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
 $('.exit').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.x||e.clientX>b.right||e.clientY<b.y||e.clientY>b.bottom) modal.close()}};
@@ -47,7 +76,7 @@ function talk(selected){
  const types=[...offers.flat().map(o=>o[0]),'Something else'];
  show('Let’s talk','<p>Tell Pushp what you have in mind or ask for a 10-minute call.</p><form id="enquiry"><label>Your school or business (optional)<input name="org" placeholder="Organisation name" maxlength="90" autocomplete="organization"></label><label>Interested in<select name="topic">'+types.map(t=>'<option>'+t+'</option>').join('')+'</select></label><label>Message (optional)<textarea name="msg" maxlength="600" placeholder="What would you like to build?"></textarea></label><small>We’ll open a WhatsApp draft. Review it and tap Send to share it with Creation Labz.</small><button class="btn">Continue to WhatsApp</button></form><a href="tel:+916200232995">Call +91 62002 32995</a>');
  const f=$('#enquiry');f.elements.topic.value=selected||offers[kind][0][0];
- f.onsubmit=e=>{e.preventDefault();const {org,topic,msg}=Object.fromEntries(new FormData(f));const text='Hello Creation Labz! '+(org.trim()?'I’m from '+org.trim()+'. ':'')+'I’d like to discuss '+(topic==='Something else'?'a custom project':topic.toLowerCase())+'. '+(msg.trim()||'Could we schedule a 10-minute call?');window.open('https://wa.me/916200232995?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')};
+ f.onsubmit=e=>{e.preventDefault();const {org,topic,msg}=Object.fromEntries(new FormData(f));const text='Hello Creation Labz! '+(org.trim()?'I’m from '+org.trim()+'. ':'')+'I’d like to discuss '+(topic==='Something else'?'a custom project':topic.toLowerCase())+'. '+(msg.trim()||'Could we schedule a 10-minute call?');window.open('https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')};
 }
-document.querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>talk());
+document.querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>talk(b.dataset.talk));
 $('#privacy').onclick=()=>show('Privacy','<p>This site has no advertising trackers. The project form creates a message on your device. Continuing to WhatsApp passes the draft to WhatsApp, where you can choose whether to send it to us.</p><p>Please leave student records, medical details and payment information out of your message. The sample school form works locally and saves no enquiries.</p><p>For questions about information you have shared, call Creation Labz.</p><a href="tel:+916200232995">+91 62002 32995</a>');
