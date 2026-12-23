@@ -1,0 +1,212 @@
+[
+  {
+    "path": "images/school-websites/basic-home.webp",
+    "title": "Basic homepage",
+    "dir": "school-websites"
+  },
+  {
+    "path": "images/school-websites/basic-contact.webp",
+    "title": "Office hours and contact",
+    "dir": "school-websites"
+  },
+  {
+    "path": "images/school-websites/premium-home.webp",
+    "title": "Premium homepage on laptop and phone",
+    "dir": "school-websites"
+  },
+  {
+    "path": "images/school-websites/premium-admissions.webp",
+    "title": "Admission enquiry and notices",
+    "dir": "school-websites"
+  },
+  {
+    "path": "images/school-erp/admin-dashboard.webp",
+    "title": "Admin overview",
+    "dir": "school-erp"
+  },
+  {
+    "path": "images/school-erp/student-directory.webp",
+    "title": "Student directory",
+    "dir": "school-erp"
+  },
+  {
+    "path": "images/school-erp/mark-attendance.webp",
+    "title": "Mark attendance",
+    "dir": "school-erp"
+  },
+  {
+    "path": "images/school-erp/attendance-report.webp",
+    "title": "Attendance report",
+    "dir": "school-erp"
+  },
+  {
+    "path": "images/school-erp/fee-tracker.webp",
+    "title": "Fee collection",
+    "dir": "school-erp"
+  },
+  {
+    "path": "images/school-erp/fee-receipt.webp",
+    "title": "Payment receipt",
+    "dir": "school-erp"
+  },
+  {
+    "path": "images/school-apps/parent-home.webp",
+    "title": "Parent app",
+    "dir": "school-apps"
+  },
+  {
+    "path": "images/school-apps/parent-homework.webp",
+    "title": "Parent homework view",
+    "dir": "school-apps"
+  },
+  {
+    "path": "images/school-apps/teacher-home.webp",
+    "title": "Teacher app",
+    "dir": "school-apps"
+  },
+  {
+    "path": "images/school-apps/teacher-assignment.webp",
+    "title": "Publish an assignment",
+    "dir": "school-apps"
+  },
+  {
+    "path": "images/school-modules/exam-results.webp",
+    "title": "Publish results",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/school-modules/report-card.webp",
+    "title": "Download a report card",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/school-modules/bus-tracking.webp",
+    "title": "School bus tracking",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/school-modules/bus-routes.webp",
+    "title": "Manage bus routes",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/school-modules/parent-notice.webp",
+    "title": "Parent notification",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/school-modules/notice-sender.webp",
+    "title": "Send a school notice",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/school-modules/branding.webp",
+    "title": "School identity and stationery",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/school-modules/email.webp",
+    "title": "School inbox",
+    "dir": "school-modules"
+  },
+  {
+    "path": "images/custom-projects/website-erp.webp",
+    "title": "Website and ERP",
+    "dir": "custom-projects"
+  },
+  {
+    "path": "images/custom-projects/erp-android.webp",
+    "title": "ERP and Android app",
+    "dir": "custom-projects"
+  },
+  {
+    "path": "images/custom-projects/design.webp",
+    "title": "Custom interface design",
+    "dir": "custom-projects"
+  },
+  {
+    "path": "images/custom-projects/workspace.webp",
+    "title": "Custom software on web and mobile",
+    "dir": "custom-projects"
+  },
+  {
+    "path": "images/business/florist-home.webp",
+    "title": "Florist homepage",
+    "dir": "business"
+  },
+  {
+    "path": "images/business/florist-catalogue.webp",
+    "title": "Bouquet catalogue",
+    "dir": "business"
+  },
+  {
+    "path": "images/business/booking-app.webp",
+    "title": "Mobile booking",
+    "dir": "business"
+  },
+  {
+    "path": "images/business/order-tracking.webp",
+    "title": "Order tracking",
+    "dir": "business"
+  },
+  {
+    "path": "images/business/pharmacy-stock.webp",
+    "title": "Pharmacy inventory",
+    "dir": "business"
+  },
+  {
+    "path": "images/business/expiry-alerts.webp",
+    "title": "Batch expiry alerts",
+    "dir": "business"
+  },
+  {
+    "path": "images/business/billing.webp",
+    "title": "Point of sale and billing",
+    "dir": "business"
+  },
+  {
+    "path": "images/business/orders.webp",
+    "title": "Order management",
+    "dir": "business"
+  },
+  {
+    "path": "images/school-gallery/campus.webp",
+    "title": "School campus",
+    "dir": "school-gallery"
+  },
+  {
+    "path": "images/school-gallery/classroom.webp",
+    "title": "Classroom",
+    "dir": "school-gallery"
+  },
+  {
+    "path": "images/school-gallery/library.webp",
+    "title": "Library",
+    "dir": "school-gallery"
+  },
+  {
+    "path": "images/school-gallery/sports.webp",
+    "title": "Sports day",
+    "dir": "school-gallery"
+  },
+  {
+    "path": "images/business-gallery/florist.webp",
+    "title": "Flower shop",
+    "dir": "business-gallery"
+  },
+  {
+    "path": "images/business-gallery/bouquet.webp",
+    "title": "Bouquet",
+    "dir": "business-gallery"
+  },
+  {
+    "path": "images/business-gallery/pharmacy.webp",
+    "title": "Pharmacy",
+    "dir": "business-gallery"
+  },
+  {
+    "path": "images/business-gallery/retail.webp",
+    "title": "Retail shop",
+    "dir": "business-gallery"
+  }
+]

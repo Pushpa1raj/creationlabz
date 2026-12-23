@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meadowbrook School ERP Demo | Creation Labz</title>
+<link rel="icon" href="../../logo.png">
+<link rel="stylesheet" href="../../assets/lightbox.css">
+<link rel="stylesheet" href="erp.css">
+<script defer src="../../assets/demo-dates.js"></script>
+<script defer src="../../assets/demo-store.js"></script>
+<script defer src="../../assets/lightbox.js"></script>
+<script defer src="erp.js"></script>
+</head>
+<body>
+<div class="demo-strip">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <span class="demo-pill">DEMO MODE</span>
+    <span>Fictional school data stored locally in your browser · No real payments or records</span>
+  </div>
+  <div class="demo-strip-links">
+    <a href="../../school.html">Premium School Site</a>
+    <a href="../apps/">Parent &amp; Teacher Apps</a>
+    <a href="../../index.html">Back to Creation Labz</a>
+  </div>
+</div>
+
+<div class="sb-backdrop" id="sb-backdrop"></div>
+<div class="erp-shell">
+  <aside class="sidebar" id="sidebar" aria-label="ERP modules">
+    <div class="sb-brand">
+      <div class="sb-logo">M</div>
+      <div>
+        <strong id="sb-school">Meadowbrook School</strong>
+        <small>School ERP · <span id="sb-session"></span></small>
+      </div>
+    </div>
+    <nav class="sb-nav" id="sb-nav"></nav>
+    <div class="sb-foot">
+      <div>Timezone: Asia/Kolkata</div>
+      <div style="margin-top:4px">© <span data-year></span> Creation Labz Demo</div>
+    </div>
+  </aside>
+
+  <div class="erp-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mob-toggle" id="mob-toggle" aria-label="Toggle navigation"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/></svg></button>
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <small id="page-sub">Today · Loading…</small>
+        </div>
+      </div>
+      <div class="topbar-right" id="topbar-actions"></div>
+    </header>
+    <main class="view" id="view" aria-live="polite">
+      <div class="kpi-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </main>
+  </div>
+</div>
+
+<dialog id="erp-modal" aria-modal="true"><div id="erp-modal-body"></div></dialog>
+<div class="chart-tip" id="chart-tip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

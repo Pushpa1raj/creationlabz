@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/demo/erp", "destination": "/demo/erp/index.html" },
+    { "source": "/demo/apps", "destination": "/demo/apps/index.html" },
+    { "source": "/demo/software", "destination": "/demo/software/index.html" },
+    { "source": "/demo/school-basic", "destination": "/school-basic.html" },
+    { "source": "/demo/school-premium", "destination": "/school.html" },
+    { "source": "/demo/business", "destination": "/business.html" }
+  ]
+}

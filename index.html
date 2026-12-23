@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creation Labz | Websites, apps and software for schools & businesses</title>
-<meta name="description" content="Creation Labz is a Kolkata team building custom websites, mobile apps and management software for schools and businesses. Try our school demo and discuss a project.">
+<title>Creation Labz | Websites, apps and ERP software for schools &amp; businesses</title>
+<meta name="description" content="Creation Labz is a Kolkata team building custom websites, mobile apps and management software for schools and businesses. Explore live demos, transparent pricing and request a quote.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="logo.png"><link rel="preload" href="700.woff" as="font" type="font/woff" crossorigin>
+<link rel="canonical" href="https://creationlabz.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creation Labz | Websites, apps &amp; ERP software for schools and businesses">
+<meta property="og:description" content="Custom websites, School ERP, Parent &amp; Teacher apps and business software built in Kolkata. Explore live demos and clear pricing.">
+<meta property="og:url" content="https://creationlabz.vercel.app/">
+<meta property="og:image" content="https://creationlabz.vercel.app/images/school-websites/premium-home.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creation Labz | Websites, apps &amp; ERP software">
+<meta name="twitter:description" content="Explore live school, ERP and business demos from Creation Labz, Kolkata.">
+<link rel="icon" href="logo.png">
+<link rel="preload" href="700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/lightbox.css">
+<script defer src="assets/lightbox.js"></script>
 <script defer src="main.js"></script>
 </head>
 <body>
@@ -15,6 +27,7 @@
 <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9.5 9 10 10 0 0 1-4.1-.9L3 21l1.3-4.6A9 9 0 1 1 21 11.5Z"/><path d="M8 11.7h.2m3.7 0h.2m3.7 0h.2"/></symbol>
 <symbol id="doc" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9Z M13 3v6h6M9 13h6m-6 4h4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="m10.5 8.5 5 3.5-5 3.5z" fill="currentColor"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
 <symbol id="whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.97 9.97 0 0 0 4.95 1.31h.01c5.52 0 10.01-4.49 10.01-10.02 0-2.67-1.04-5.19-2.93-7.08A9.95 9.95 0 0 0 12.04 2Zm0 18.29h-.01a8.27 8.27 0 0 1-4.22-1.15l-.3-.18-3.02.79.81-2.94-.2-.3a8.27 8.27 0 0 1-1.27-4.49c0-4.57 3.72-8.29 8.3-8.29 2.21 0 4.29.86 5.86 2.43a8.23 8.23 0 0 1 2.42 5.86c0 4.57-3.72 8.27-8.37 8.27Zm4.55-6.2c-.25-.12-1.48-.73-1.71-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.01 2.57.13.17 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.48-.6 1.69-1.19.2-.58.2-1.08.14-1.19-.06-.1-.23-.17-.48-.29Z"/></symbol>
 </svg>
@@ -32,26 +45,64 @@
 </div>
 <div class="art"><img src="glass.webp" alt="" fetchpriority="high" width="1254" height="1254"></div>
 </section>
+
 <section class="soft" id="services"><div class="wrap block">
 <div class="sectionhead"><h2>Our services</h2>
 <div class="switch" role="group" aria-label="Choose services"><button aria-pressed="true" data-kind="0">Schools</button><button aria-pressed="false" data-kind="1">Businesses</button></div></div>
 <div class="cards" id="cards" aria-live="polite"></div>
 </div></section>
-<section id="demo" class="wrap block split"><div class="photo"><img loading="lazy" src="campus.webp" alt="Illustration of students outside a school" width="1536" height="1024"></div>
-<div><span class="eyebrow">School demo</span><h2>See what parents see.</h2><p>Explore a sample school website on your phone. Check the notice board, find the admission checklist and try an enquiry form.</p>
-<div class="actions"><a class="btn" href="school.html">Open school demo</a><a href="Creation-Labz-Schools.pdf" target="_blank" rel="noopener" class="textlink"><svg><use href="#doc"/></svg>School brochure</a></div>
-</div></section>
-<section id="business-demo" class="soft"><div class="wrap block split">
-<div><span class="eyebrow">Business demo</span><h2>See what customers see.</h2><p>Explore a sample business website on your phone. Browse services and hours, check seasonal updates and try a booking form.</p>
-<div class="actions"><a class="btn" href="business.html">Open business demo</a><button class="textlink" data-talk="Business websites"><svg><use href="#chat"/></svg>Discuss a project</button></div>
+
+<section id="showcases" class="wrap block reveal">
+<div class="sectionhead">
+<div><span class="eyebrow">Product previews</span><h2>Built for daily workflows.</h2></div>
+<div class="tabbar" role="tablist" aria-label="Product showcase categories">
+<button role="tab" aria-selected="true" data-showcase="erp">School ERP</button>
+<button role="tab" aria-selected="false" data-showcase="apps">Apps</button>
+<button role="tab" aria-selected="false" data-showcase="modules">Modules</button>
+<button role="tab" aria-selected="false" data-showcase="business">Business</button>
 </div>
-<div class="photo"><img loading="lazy" src="studio.jpg" alt="Florist holding a fresh bouquet inside a sunlit flower shop" width="1248" height="832"></div>
-</div></section>
-<section id="pricing" class="wrap block">
-<span class="eyebrow">Pricing</span><h2>Simple packages &amp; features.</h2><p class="pricing-lead">One-time setup cost and annual maintenance, with every module you can add as your school grows.</p>
+</div>
+<div class="showcase-shell" id="showcase-panel" aria-live="polite"></div>
+</section>
+
+<section id="demo" class="soft"><div class="wrap block split reveal">
+<div class="photo"><img loading="lazy" src="images/school-gallery/campus.webp" alt="Sunlit courtyard of the fictional Meadowbrook School campus" width="750" height="500"></div>
+<div><span class="eyebrow">School demo</span><h2>See what parents see.</h2><p>Compare our Basic and Premium Meadowbrook School websites or step straight into the interactive School ERP dashboard with live attendance, fees and receipts.</p>
+<div class="actions"><a class="btn" href="school.html">Premium demo</a><a class="btn light" href="school-basic.html">Basic demo</a><a class="btn light" href="demo/erp/">School ERP demo</a></div>
+<div class="demo-links"><a href="demo/apps/" class="textlink"><svg><use href="#play"/></svg>Parent &amp; Teacher apps</a><a href="Creation-Labz-Schools.pdf" target="_blank" rel="noopener" class="textlink"><svg><use href="#doc"/></svg>School brochure</a></div>
+</div></div></section>
+
+<section id="business-demo" class="wrap block split reveal">
+<div><span class="eyebrow">Business demo</span><h2>See what customers see.</h2><p>Explore Studio Flora’s working product catalogue, category filters and booking flow — plus interactive previews for pharmacy stock, expiry alerts, POS billing and order tracking.</p>
+<div class="actions"><a class="btn" href="business.html">Open Studio Flora</a><a class="btn light" href="demo/software/">Software previews</a></div>
+<div class="demo-links"><button class="textlink" data-talk data-service="Business websites"><svg><use href="#chat"/></svg>Discuss a business site</button><button class="textlink" data-demo-book><svg><use href="#play"/></svg>Book a free demo</button></div>
+</div>
+<div class="photo"><img loading="lazy" src="images/business-gallery/florist.webp" alt="Florist arranging fresh seasonal flowers inside Studio Flora" width="750" height="500"></div>
+</section>
+
+<section id="pricing" class="soft"><div class="wrap block">
+<div class="sectionhead">
+<div><span class="eyebrow">Pricing</span><h2>Simple packages &amp; features.</h2><p class="pricing-lead">One-time setup costs are kept separate from annual maintenance. Maintenance billing begins from Year 2 onwards (12 months after launch), with final scope confirmed on a short call.</p></div>
+<button class="btn light" data-demo-book>Book a free demo</button>
+</div>
+
+<div class="pkg-grid" id="pkg-grid"></div>
+
+<div class="compare-block reveal" id="compare">
+<div class="compare-head">
+<div><span class="eyebrow">Side-by-side comparison</span><h3>Basic vs Premium School Website</h3><p>Same fictional Meadowbrook School, two levels of capability — so your team can choose what fits today.</p></div>
+<div class="switch compare-switch" role="group" aria-label="Switch website comparison">
+<button type="button" aria-pressed="true" data-cmp="basic">Basic</button>
+<button type="button" aria-pressed="false" data-cmp="premium">Premium</button>
+</div>
+</div>
+<div class="compare-grid" id="compare-grid"></div>
+<p class="billing-note"><strong>Note on third-party &amp; optional charges:</strong> Domain renewals, cloud hosting beyond basic allowance, SMS/WhatsApp API credits, payment gateway transaction fees, Google Play Console registration and custom hardware (e.g., GPS trackers) are billed separately at actual provider cost where applicable.</p>
+</div>
+
 <div class="pricing-grid">
 <div class="pricing-col">
-<h3 id="pkg-title">Packages</h3>
+<h3 id="pkg-title">Package summary</h3>
 <div class="table-card"><table aria-labelledby="pkg-title">
 <thead><tr><th scope="col">Package</th><th scope="col" class="num">Setup Cost</th><th scope="col" class="num">Annual Maintenance</th></tr></thead>
 <tbody>
@@ -62,7 +113,7 @@
 <tr><th scope="row">Fully Customised Solution</th><td class="num price">₹75,000+</td><td class="num">Custom</td></tr>
 </tbody>
 </table></div>
-<div class="price-note"><h3>Need a custom quote?</h3><p>Tell us which modules your team needs and we’ll share a tailored feature list, timeline and quote.</p><button class="btn" data-talk="Something else">Request a quote</button></div>
+<div class="price-note"><h3>Need a tailored scope?</h3><p>Tell us which modules your team needs and we’ll share a clear feature list, timeline and quote — or walk you through a live demo.</p><div class="actions"><button class="btn" data-talk data-service="School management" data-package="Fully Customised Solution">Request a quote</button><button class="btn light" data-demo-book>Book a free demo</button></div></div>
 </div>
 <div class="pricing-col">
 <h3 id="feat-title">Services &amp; features</h3>
@@ -83,21 +134,24 @@
 </table></div>
 </div>
 </div>
-</section>
+</div></section>
+
 <section id="about" class="dark"><div class="wrap block split"><div><span class="eyebrow">About Creation Labz</span><h2>Based in Kolkata.<br>Built around your team.</h2><p>We’re a four-person team led by Pushp Raj Tripathi. Tell us which task takes up your day, and we’ll work with you to design a better way to handle it.</p></div>
 <div class="steps"><div><h3>Talk through the problem</h3><p>In a 10-minute call, we’ll ask how you handle the task today and what you want to change.</p></div><div><h3>Review the plan</h3><p>You’ll get a proposed feature list, timeline and quote to review before work begins.</p></div><div><h3>Test it with your team</h3><p>Try the key features and give feedback before launch. We’ll agree on support and future updates with you.</p></div></div>
 </div></section>
+
 <section class="wrap block split" id="faq"><h2>Common questions</h2>
 <div>
-<details><summary>How much will my project cost?</summary><p>Pricing depends on the features, design and integrations you need. We'll quote the build separately from ongoing costs such as hosting, domain renewals and maintenance.</p></details>
-<details><summary>Can we start with just a website?</summary><p>Yes. A school can start with admissions, notices and a contact page. We can plan a parent app or a staff dashboard as a separate phase.</p></details>
+<details><summary>How much will my project cost?</summary><p>Packages start at ₹7,999 for a Basic Website and scale up to ₹75,000+ for custom solutions. One-time setup cost is quoted separately from annual maintenance (billed from Year 2) and any optional third-party charges like domain renewals, hosting, SMS/WhatsApp credits or payment gateways.</p></details>
+<details><summary>Can we start with just a website?</summary><p>Yes. A school can start with a Basic or Premium website for admissions, notices and contact details. We can add the School ERP or Parent &amp; Teacher apps later as a separate phase.</p></details>
 <details><summary>Can you work with our existing software?</summary><p>Tell us what you use and what needs to connect. We’ll check the available integrations and permissions before confirming what we can build.</p></details>
-<details><summary>Can our staff update the site?</summary><p>Yes, if editing is part of the project. We can include a staff login for updating notices, admission dates or product listings.</p></details>
+<details><summary>Can our staff update the site?</summary><p>Yes — starting with the Premium Website package, your staff receive an editing login for publishing notices, gallery updates, admission dates and events.</p></details>
 <details><summary>How soon can we launch?</summary><p>We’ll propose a schedule after reviewing the scope and the content you already have. Let us know about any admissions or launch deadlines on the first call.</p></details>
 </div></section>
+
 <section class="contact"><div class="wrap"><h2>What would you like to build?</h2><div class="actions"><button class="btn" data-talk>Start a project</button><a href="tel:+916200232995">+91 62002 32995</a></div></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#home"><span class="mark"><img src="logo.png" alt=""></span>Creation Labz</a><span>Kolkata, India</span><a href="Creation-Labz-Schools.pdf" download>Download brochure</a><button id="privacy">Privacy</button></footer>
+<footer class="wrap"><a class="brand" href="#home"><span class="mark"><img src="logo.png" alt=""></span>Creation Labz</a><span>© <span data-year>2026</span> Creation Labz · Kolkata, India</span><a href="demo/erp/">ERP demo</a><a href="gallery.html">Concept gallery</a><a href="Creation-Labz-Schools.pdf" download>Download brochure</a><button id="privacy">Privacy</button></footer>
 <dialog id="modal" aria-labelledby="modal-title"><button class="exit" aria-label="Close">×</button><div id="content"></div></dialog>
 <a class="wa-float" href="https://wa.me/916200232995?text=Hi%20Creation%20Labz!%20I%27m%20interested%20in%20your%20website%20and%20app%20development%20services.%20I%27d%20like%20to%20discuss%20my%20requirements." target="_blank" rel="noopener noreferrer" data-whatsapp aria-label="Chat with Creation Labz on WhatsApp"><svg aria-hidden="true"><use href="#whatsapp"/></svg></a>
 </body></html>

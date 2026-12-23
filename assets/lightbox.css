@@ -1,0 +1,39 @@
+.cl-carousel{position:relative;border-radius:18px;overflow:hidden;background:#f2f5fc;border:1px solid #e4e8f3;user-select:none}
+.cl-track{display:flex;transition:transform .38s cubic-bezier(.32,.72,0,1);touch-action:pan-y}
+.cl-slide{min-width:100%;aspect-ratio:3/2;position:relative;background:#f2f5fc;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.cl-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#f2f5fc}
+.cl-slide.cover img{object-fit:cover}
+.cl-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#fff;border-top:1px solid #e8ebf3;font-size:.86rem;color:#3d465a}
+.cl-cap strong{color:#0a0c14;font-weight:600;letter-spacing:-.015em}
+.cl-cap small{color:#545d6e;font-size:.78rem;white-space:nowrap}
+.cl-nav{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:#ffffffed;border:1px solid #d6dbe6;color:#0a0c14;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0a10251c;cursor:pointer;z-index:2;transition:transform .18s,background .18s,color .18s}
+.cl-nav:hover{background:#fff;color:#213dff;transform:translateY(-50%) scale(1.05)}
+.cl-nav:active{transform:translateY(-50%) scale(.94)}
+.cl-prev{left:10px}.cl-next{right:10px}
+.cl-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cl-dots{display:flex;gap:6px;justify-content:center;align-items:center;padding:8px 0 2px}
+.cl-dots button{width:7px;height:7px;border-radius:99px;background:#cbd2e2;border:0;padding:0;cursor:pointer;transition:width .24s,background .24s}
+.cl-dots button[aria-current="true"]{width:22px;background:#213dff}
+.cl-zoom-hint{position:absolute;top:10px;right:10px;background:#0a0c14b8;color:#fff;font-size:.72rem;font-weight:500;padding:5px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;pointer-events:none;z-index:2}
+.cl-zoom-hint svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+.cl-note{font-size:.76rem;color:#626b7e;margin-top:6px}
+.cl-lightbox{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;background:#070d20ee;color:#fff;display:none;flex-direction:column;z-index:9000}
+.cl-lightbox[open]{display:flex}
+.cl-lightbox::backdrop{background:#070d20f0}
+.cl-lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#0a1025cc;border-bottom:1px solid #ffffff1a;flex-shrink:0}
+.cl-lb-title{font-size:.94rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-lb-count{font-size:.82rem;color:#b8c2dc;margin-left:8px;font-variant-numeric:tabular-nums}
+.cl-lb-tools{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.cl-lb-tools button{min-width:36px;height:36px;padding:0 11px;border-radius:99px;background:#ffffff18;color:#fff;border:1px solid #ffffff29;font:500 .86rem/1 Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .18s}
+.cl-lb-tools button:hover{background:#ffffff2e}
+.cl-lb-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px;touch-action:none}
+.cl-lb-stage img{max-width:96vw;max-height:calc(100dvh - 130px);object-fit:contain;border-radius:10px;transition:transform .24s cubic-bezier(.32,.72,0,1);cursor:zoom-in;transform-origin:center center}
+.cl-lb-stage img.zoomed{cursor:grab}
+.cl-lb-stage img.dragging{transition:none;cursor:grabbing}
+.cl-lb-foot{text-align:center;font-size:.76rem;color:#b8c2dc;padding:8px 16px max(12px,env(safe-area-inset-bottom))}
+.cl-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#ffffff1f;border:1px solid #ffffff33;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:background .18s}
+.cl-lb-nav:hover{background:#ffffff38}
+.cl-lb-prev{left:14px}.cl-lb-next{right:14px}
+.cl-lb-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.cl-nav{width:34px;height:34px}.cl-lb-nav{width:38px;height:38px}.cl-lb-prev{left:8px}.cl-lb-next{right:8px}.cl-zoom-hint{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.cl-track,.cl-dots button,.cl-lb-stage img{transition:none!important}}

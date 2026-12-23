@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parent &amp; Teacher Apps Showcase | Creation Labz Demo</title>
+<link rel="icon" href="../../logo.png">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/lightbox.css">
+<script defer src="../../assets/demo-dates.js"></script>
+<script defer src="../../assets/demo-store.js"></script>
+<script defer src="../../assets/lightbox.js"></script>
+<style>
+body{background:#f5f7fb}
+.demo-bar{background:#0a1025;color:#fff;font-size:.82rem;position:sticky;top:0;z-index:20}
+.demo-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;flex-wrap:wrap;padding-block:6px}
+.demo-bar a{text-decoration:underline;text-underline-offset:3px}
+.app-wrap{padding-block:36px 64px}
+.app-tabs{display:inline-flex;background:#e5e9f4;padding:5px;border-radius:99px;margin:20px 0 28px}
+.app-tabs button{padding:10px 22px;border-radius:99px;font-size:.92rem;font-weight:600;color:#545d6e}
+.app-tabs button[aria-selected="true"]{background:#fff;color:#0a0c14;box-shadow:0 2px 8px #10206018}
+.app-grid{display:grid;grid-template-columns:390px 1fr;gap:34px;align-items:start}
+.phone-frame{background:#0d1326;border-radius:38px;padding:12px;box-shadow:0 22px 60px #0a143c2e;position:sticky;top:64px}
+.phone-screen{background:#f7f9fd;border-radius:28px;overflow:hidden;min-height:560px;max-height:76dvh;display:flex;flex-direction:column}
+.phone-top{background:#213dff;color:#fff;padding:16px 18px 14px}
+.phone-top small{font-size:.74rem;opacity:.85;display:block}
+.phone-top strong{font-size:1.05rem;letter-spacing:-.02em}
+.phone-body{padding:14px;overflow-y:auto;flex:1;display:grid;gap:10px;align-content:start}
+.p-card{background:#fff;border:1px solid #e4e8f3;border-radius:14px;padding:12px 14px;font-size:.86rem}
+.p-card h4{margin:0 0 6px;font-size:.88rem;color:#0a0c14}
+.p-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #f0f2f8}
+.p-row:last-child{border-bottom:0}
+.p-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p-kpi{background:#fff;border:1px solid #e4e8f3;border-radius:12px;padding:10px 12px}
+.p-kpi small{color:#545d6e;font-size:.72rem;display:block}
+.p-kpi strong{font-size:1.15rem;color:#213dff}
+.p-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e4e8f3;background:#fff}
+.p-nav button{padding:9px 4px;font-size:.72rem;color:#545d6e;font-weight:600}
+.p-nav button[aria-pressed="true"]{color:#213dff}
+.side-card{background:#fff;border:1px solid #e4e8f3;border-radius:22px;padding:24px;margin-bottom:20px}
+.side-card h2{font-size:1.55rem;margin-bottom:8px}
+.side-card p{font-size:.95rem;margin-bottom:14px}
+.tag-g{background:#eaf8f0;color:#126b3f;padding:2px 8px;border-radius:99px;font-size:.72rem;font-weight:700}
+.tag-a{background:#fff5e0;color:#8a5300;padding:2px 8px;border-radius:99px;font-size:.72rem;font-weight:700}
+.tag-r{background:#fdecec;color:#a32020;padding:2px 8px;border-radius:99px;font-size:.72rem;font-weight:700}
+@media(max-width:920px){.app-grid{grid-template-columns:1fr}.phone-frame{position:static;max-width:410px;margin-inline:auto;width:100%}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><div class="wrap">
+  <span><strong>DEMO MODE</strong> · Live data synced with School ERP</span>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <a href="../erp/">Open ERP</a>
+    <a href="../../school.html">School Website</a>
+    <a href="../../index.html">Back to Creation Labz</a>
+  </div>
+</div></div>
+
+<main class="wrap app-wrap">
+  <span class="eyebrow">Mobile App Showcases</span>
+  <h1 style="font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.05em;line-height:1.08;text-wrap:balance">Parent &amp; Teacher apps, live.</h1>
+  <p style="margin-top:10px;max-width:44em">Interact with realistic mobile previews connected directly to Meadowbrook School’s ERP demo store. Any notice, homework or attendance saved here reflects across the ERP.</p>
+
+  <div class="app-tabs" role="tablist">
+    <button role="tab" id="tab-parent" aria-selected="true">Parent App</button>
+    <button role="tab" id="tab-teacher" aria-selected="false">Teacher App</button>
+  </div>
+
+  <div class="app-grid">
+    <div class="phone-frame" aria-label="Interactive mobile preview">
+      <div class="phone-screen" id="phone-screen"></div>
+    </div>
+    <div>
+      <div class="side-card" id="gallery-card"></div>
+      <div class="side-card">
+        <h3>Try it with the ERP</h3>
+        <p style="margin-top:6px">Mark attendance or post a notice inside the ERP, then switch back here to see it update instantaneously.</p>
+        <div class="actions">
+          <a class="btn" href="../erp/">Launch School ERP</a>
+          <a class="btn light" href="../../index.html#pricing">View App Package (₹49,999)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap" style="border-top:1px solid #e2e6f0;color:#545d6e;justify-content:space-between">
+  <span>© <span data-year></span> Creation Labz · Illustrative app preview</span>
+  <a href="../../index.html" style="text-decoration:underline;color:#213dff">Visit Creation Labz</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const D=CLDates, S=CLStore;
+  let mode=location.hash==='#teacher'?'teacher':'parent';
+  let pTab='home', tTab='attendance', stuId=S.get().students[0].id;
+  let cls='Class V', sec='A', tStatus='';
+
+  function renderGallery(){
+    const gc=document.getElementById('gallery-card');
+    const items=mode==='parent'
+      ? [
+          {src:'../../images/school-apps/parent-home.webp',title:'Parent app'},
+          {src:'../../images/school-apps/parent-homework.webp',title:'Parent homework view'},
+          {src:'../../images/school-modules/parent-notice.webp',title:'Parent notification'}
+        ]
+      : [
+          {src:'../../images/school-apps/teacher-home.webp',title:'Teacher app'},
+          {src:'../../images/school-apps/teacher-assignment.webp',title:'Publish an assignment'}
+        ];
+    gc.innerHTML=`<h2>${mode==='parent'?'Parent App':'Teacher App'} screens</h2><p>${mode==='parent'?'Track attendance, homework, exam results, fees, notices and school bus route ETA.':'Quick daily attendance marking, assignment publishing and class summaries.'}</p><div id="app-car"></div>`;
+    gc.querySelector('#app-car').appendChild(CLGallery.createCarousel(items,{label:'Mobile concept gallery'}));
+  }
+
+  function renderParent(){
+    const st=S.get();
+    const stu=st.students.find(x=>x.id===stuId)||st.students[0];
+    const att=S.getStudentAttendance(stu.id);
+    const fee=S.getStudentFee(stu.id);
+    const notices=S.getPublishedNotices().slice(0,4);
+    const hw=st.homework.filter(h=>h.className===stu.className);
+    const route=st.routes.find(r=>r.id===stu.routeId);
+    const ex=st.exams[0];
+    const marks=(st.marks[ex.id]&&st.marks[ex.id][stu.id])||{};
+    let body='';
+    if(pTab==='home'){
+      body=`
+        <label style="margin:0;font-size:.76rem;color:#545d6e">Switch student<select id="p-stu" style="margin-top:4px;padding:7px 10px;font-size:.82rem">${st.students.slice(0,12).map(s=>`<option value="${s.id}"${s.id===stu.id?' selected':''}>${D.esc(s.name)} (${D.esc(s.className)})</option>`).join('')}</select></label>
+        <div class="p-kpis">
+          <div class="p-kpi"><small>Attendance</small><strong>${att.pct}%</strong></div>
+          <div class="p-kpi"><small>Fee pending</small><strong>${D.formatINR(fee.balance)}</strong></div>
+        </div>
+        <div class="p-card"><h4>Latest notices</h4>${notices.slice(0,2).map(n=>`<div class="p-row"><span>${D.esc(n.title)}</span><small style="color:#545d6e;white-space:nowrap">${D.formatDate(n.date)}</small></div>`).join('')}</div>
+        <div class="p-card"><h4>School bus</h4>${route?`<strong>${D.esc(route.name)}</strong><div style="color:#545d6e;font-size:.8rem;margin-top:4px">${D.esc(route.status)} · ETA ${D.esc(route.eta)}</div><div style="height:7px;background:#eaeef7;border-radius:99px;margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:${route.progress}%;background:#213dff"></i></div>`:'<span style="color:#545d6e">Transport not opted</span>'}</div>
+      `;
+    }else if(pTab==='homework'){
+      body=`<div class="p-card"><h4>Homework for ${D.esc(stu.className)}</h4>${hw.length?hw.map(h=>`<div class="p-row" style="display:block"><strong>${D.esc(h.title)}</strong><div style="color:#545d6e;font-size:.78rem">${D.esc(h.subject)} · Due ${D.formatDate(h.dueDate)}</div><div style="font-size:.78rem;margin-top:2px">${D.esc(h.notes)}</div></div>`).join(''):'<span style="color:#545d6e">No homework posted for this class yet.</span>'}</div>`;
+    }else if(pTab==='results'){
+      body=`<div class="p-card"><h4>${D.esc(ex.name)}</h4>${ex.subjects.map(sub=>{const v=Number(marks[sub])||0;const pct=Math.round((v/ex.maxMarks)*100);return `<div class="p-row"><span>${D.esc(sub)}</span><strong>${v}/${ex.maxMarks} (${S.gradeFor(pct)})</strong></div>`;}).join('')}</div>`;
+    }else{
+      body=`<div class="p-card"><h4>Fee summary</h4><div class="p-row"><span>Net annual fee</span><strong>${D.formatINR(fee.netDue)}</strong></div><div class="p-row"><span>Total paid</span><strong>${D.formatINR(fee.paid)}</strong></div><div class="p-row"><span>Balance</span><strong>${D.formatINR(fee.balance)}</strong></div></div>
+      <div class="p-card"><h4>Payment history</h4>${fee.payments.length?fee.payments.map(p=>`<div class="p-row"><span>${D.formatDate(p.date)} · ${D.esc(p.mode)}</span><strong>${D.formatINR(p.amount)}</strong></div>`).join(''):'<span style="color:#545d6e">No payments yet.</span>'}</div>`;
+    }
+    const screen=document.getElementById('phone-screen');
+    screen.innerHTML=`
+      <div class="phone-top"><small>Meadowbrook Parent App</small><strong>${D.esc(stu.name)} · ${D.esc(stu.className)}-${D.esc(stu.section)}</strong></div>
+      <div class="phone-body">${body}</div>
+      <div class="p-nav">
+        <button data-pt="home" aria-pressed="${pTab==='home'}">Home</button>
+        <button data-pt="homework" aria-pressed="${pTab==='homework'}">Homework</button>
+        <button data-pt="results" aria-pressed="${pTab==='results'}">Results</button>
+        <button data-pt="fees" aria-pressed="${pTab==='fees'}">Fees</button>
+      </div>
+    `;
+    const sel=screen.querySelector('#p-stu');
+    if(sel) sel.onchange=e=>{stuId=e.target.value;renderPhone();};
+    screen.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pTab=b.dataset.pt;renderPhone();});
+  }
+
+  function renderTeacher(){
+    const st=S.get();
+    const today=D.todayISO();
+    const key=`${today}|${cls}|${sec}`;
+    const students=st.students.filter(s=>s.className===cls&&s.section===sec);
+    const saved=Object.assign({},st.attendance[key]||{});
+    students.forEach(s=>{if(!saved[s.id]) saved[s.id]='P';});
+    let body='';
+    if(tTab==='attendance'){
+      body=`
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <select id="t-cls" style="margin:0;padding:7px;font-size:.82rem">${S.CLASSES.map(c=>`<option${c===cls?' selected':''}>${c}</option>`).join('')}</select>
+          <select id="t-sec" style="margin:0;padding:7px;font-size:.82rem">${S.SECTIONS.map(x=>`<option${x===sec?' selected':''}>${x}</option>`).join('')}</select>
+        </div>
+        <div class="p-card"><h4>Today (${D.formatDate(today)})</h4>
+          ${students.map(s=>`<div class="p-row"><span>${D.esc(s.name)}</span><button type="button" data-flip="${s.id}" class="${saved[s.id]==='P'?'tag-g':saved[s.id]==='A'?'tag-r':'tag-a'}">${saved[s.id]==='P'?'Present':saved[s.id]==='A'?'Absent':'Leave'}</button></div>`).join('')||'<span style="color:#545d6e">No students</span>'}
+        </div>
+        <button class="btn" id="t-save" style="min-height:40px;font-size:.86rem">Save attendance to ERP</button>
+        ${tStatus?`<small style="color:#126b3f;text-align:center">${D.esc(tStatus)}</small>`:''}
+      `;
+    }else if(tTab==='assign'){
+      body=`<form id="t-hw" class="p-card" style="display:grid;gap:8px">
+        <h4>Publish assignment</h4>
+        <input required name="title" placeholder="Assignment title" style="margin:0;padding:8px;font-size:.84rem">
+        <select name="subject" style="margin:0;padding:8px;font-size:.84rem">${S.SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select>
+        <input type="date" name="dueDate" min="${today}" value="${D.addDaysISO(today,3)}" style="margin:0;padding:8px;font-size:.84rem">
+        <textarea name="notes" placeholder="Instructions" style="margin:0;min-height:60px;padding:8px;font-size:.84rem"></textarea>
+        <button class="btn" type="submit" style="min-height:40px;font-size:.86rem">Publish homework</button>
+      </form>${tStatus?`<small style="color:#126b3f;text-align:center">${D.esc(tStatus)}</small>`:''}`;
+    }else{
+      body=`<div class="p-card"><h4>Published school notices</h4>${S.getPublishedNotices().map(n=>`<div class="p-row" style="display:block"><strong>${D.esc(n.title)}</strong><div style="color:#545d6e;font-size:.76rem">${D.formatDate(n.date)} · ${D.esc(n.category)}</div></div>`).join('')}</div>`;
+    }
+    const screen=document.getElementById('phone-screen');
+    screen.innerHTML=`
+      <div class="phone-top" style="background:#162044"><small>Meadowbrook Teacher App</small><strong>Ms. Ananya · ${D.esc(cls)}-${D.esc(sec)}</strong></div>
+      <div class="phone-body">${body}</div>
+      <div class="p-nav" style="grid-template-columns:repeat(3,1fr)">
+        <button data-tt="attendance" aria-pressed="${tTab==='attendance'}">Attendance</button>
+        <button data-tt="assign" aria-pressed="${tTab==='assign'}">Homework</button>
+        <button data-tt="notices" aria-pressed="${tTab==='notices'}">Notices</button>
+      </div>
+    `;
+    screen.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{tTab=b.dataset.tt;tStatus='';renderPhone();});
+    const cs=screen.querySelector('#t-cls'), ss=screen.querySelector('#t-sec');
+    if(cs) cs.onchange=e=>{cls=e.target.value;tStatus='';renderPhone();};
+    if(ss) ss.onchange=e=>{sec=e.target.value;tStatus='';renderPhone();};
+    screen.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.flip;
+      saved[id]=saved[id]==='P'?'A':saved[id]==='A'?'L':'P';
+      S.saveAttendance(today,cls,sec,saved);
+      tStatus='Updated locally.';renderPhone();
+    });
+    const sv=screen.querySelector('#t-save');
+    if(sv) sv.onclick=()=>{S.saveAttendance(today,cls,sec,saved);tStatus='Saved! Visible in ERP dashboard.';renderPhone();};
+    const hw=screen.querySelector('#t-hw');
+    if(hw) hw.onsubmit=e=>{
+      e.preventDefault();
+      const fd=Object.fromEntries(new FormData(hw));
+      fd.className=cls;fd.section=sec;
+      S.addHomework(fd);tStatus='Assignment published & synced.';renderPhone();
+    };
+  }
+
+  function renderPhone(){
+    document.getElementById('tab-parent').setAttribute('aria-selected',String(mode==='parent'));
+    document.getElementById('tab-teacher').setAttribute('aria-selected',String(mode==='teacher'));
+    if(mode==='parent') renderParent();else renderTeacher();
+  }
+  document.getElementById('tab-parent').onclick=()=>{mode='parent';history.replaceState(null,'','#parent');renderGallery();renderPhone();};
+  document.getElementById('tab-teacher').onclick=()=>{mode='teacher';history.replaceState(null,'','#teacher');renderGallery();renderPhone();};
+  renderGallery();
+  renderPhone();
+  S.subscribe(renderPhone);
+});
+</script>
+</body>
+</html>

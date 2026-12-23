@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Business Software Previews | Creation Labz Demo</title>
+<link rel="icon" href="../../logo.png">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/lightbox.css">
+<script defer src="../../assets/demo-dates.js"></script>
+<script defer src="../../assets/lightbox.js"></script>
+<style>
+body{background:#f5f7fb}
+.demo-bar{background:#0a1025;color:#fff;font-size:.82rem;position:sticky;top:0;z-index:20}
+.demo-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;flex-wrap:wrap;padding-block:6px}
+.demo-bar a{text-decoration:underline;text-underline-offset:3px}
+.sw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 26px}
+.sw-tabs button{padding:9px 16px;border-radius:99px;background:#fff;border:1px solid #dde2ef;font-size:.88rem;font-weight:600;color:#4a5368}
+.sw-tabs button[aria-selected="true"]{background:#213dff;border-color:#213dff;color:#fff}
+.sw-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.sw-card{background:#fff;border:1px solid #e3e7f1;border-radius:20px;padding:22px}
+.sw-card h2{font-size:1.55rem;margin-bottom:8px}
+.sw-card p{font-size:.94rem;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px 10px;border-bottom:1px solid #edf0f7;text-align:left}
+th{background:#f5f7fc;font-size:.74rem;text-transform:uppercase;color:#545d6e}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{padding:2px 8px;border-radius:99px;font-size:.72rem;font-weight:700}
+.ok{background:#eaf8f0;color:#126b3f}.warn{background:#fff5e0;color:#8a5300}.bad{background:#fdecec;color:#a32020}
+.pos-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #edf0f7;font-size:.9rem}
+@media(max-width:900px){.sw-panel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><div class="wrap">
+  <span><strong>DEMO MODE</strong> · Interactive business software concepts</span>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <a href="../../business.html">Studio Flora Demo</a>
+    <a href="../erp/">School ERP Demo</a>
+    <a href="../../index.html">Back to Creation Labz</a>
+  </div>
+</div></div>
+
+<main class="wrap" style="padding-block:34px 64px">
+  <span class="eyebrow">Business Software &amp; Apps</span>
+  <h1 style="font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.05em;line-height:1.08">Practical tools for everyday operations.</h1>
+  <p style="margin-top:10px;max-width:46em">Explore interactive previews for pharmacy stock, batch expiry alerts, inventory, retail POS billing, order tracking and custom business apps. All dates use IST and figures are fictional.</p>
+
+  <div class="sw-tabs" role="tablist" id="sw-tabs"></div>
+  <div id="sw-body"></div>
+</main>
+
+<footer class="wrap" style="border-top:1px solid #e2e6f0;color:#545d6e;justify-content:space-between">
+  <span>© <span data-year></span> Creation Labz · Illustrative business concepts</span>
+  <a href="https://wa.me/916200232995?text=Hi%20Creation%20Labz!%20I%27d%20like%20to%20discuss%20custom%20business%20software." target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#213dff">Discuss on WhatsApp</a>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const D=CLDates, today=D.todayISO();
+
+  const STOCK=[
+    {name:'Paracetamol 500mg (10s)',batch:'PCM-24A',qty:140,min:40,exp:D.addDaysISO(today,210),price:32},
+    {name:'Vitamin D3 Softgels',batch:'VD3-19C',qty:18,min:30,exp:D.addDaysISO(today,22),price:185},
+    {name:'ORS Hydration Sachet',batch:'ORS-11B',qty:24,min:35,exp:D.addDaysISO(today,44),price:22},
+    {name:'Cough Relief Syrup 100ml',batch:'CRS-08K',qty:62,min:25,exp:D.addDaysISO(today,18),price:110},
+    {name:'Digital Thermometer',batch:'DTH-02M',qty:12,min:10,exp:D.addDaysISO(today,420),price:299}
+  ];
+
+  const ORDERS=[
+    {id:'ORD-8801',cust:'Rohan Verma',items:3,total:1420,status:'Dispatched',date:today},
+    {id:'ORD-8798',cust:'Meera Sen',items:2,total:890,status:'Packing',date:today},
+    {id:'ORD-8794',cust:'Aniket Ghosh',items:5,total:3150,status:'Delivered',date:D.addDaysISO(today,-1)},
+    {id:'ORD-8791',cust:'Priya Das',items:1,total:540,status:'Delivered',date:D.addDaysISO(today,-2)}
+  ];
+
+  const POS_ITEMS=[
+    {name:'Whole Wheat Bread',price:48,qty:2},
+    {name:'Assam Tea Pack 500g',price:240,qty:1},
+    {name:'Olive Oil 500ml',price:520,qty:1}
+  ];
+
+  const TABS=[
+    {id:'pharmacy',label:'Pharmacy & Inventory'},
+    {id:'expiry',label:'Expiry Tracking'},
+    {id:'pos',label:'Retail Billing & POS'},
+    {id:'orders',label:'Order Management'},
+    {id:'apps',label:'Custom Business Apps'}
+  ];
+  let active='pharmacy', lowOnly=false;
+
+  function renderTabs(){
+    const el=document.getElementById('sw-tabs');
+    el.innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t.id===active}" data-t="${t.id}">${t.label}</button>`).join('');
+    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.t;renderTabs();renderBody();});
+  }
+
+  function renderBody(){
+    const box=document.getElementById('sw-body');
+    if(active==='pharmacy'){
+      const rows=lowOnly?STOCK.filter(x=>x.qty<=x.min):STOCK;
+      box.innerHTML=`<div class="sw-panel">
+        <div class="sw-card"><div id="sw-car"></div></div>
+        <div class="sw-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+            <h2>Live inventory preview</h2>
+            <button class="btn light" id="tog-low" style="min-height:34px;padding:0 12px;font-size:.82rem">${lowOnly?'Show all':'Low stock only'}</button>
+          </div>
+          <table><thead><tr><th>Product</th><th>Batch</th><th class="num">Qty</th><th>Status</th></tr></thead><tbody>
+          ${rows.map(x=>`<tr><td>${D.esc(x.name)}</td><td>${D.esc(x.batch)}</td><td class="num">${x.qty}</td><td><span class="pill ${x.qty<=x.min?'warn':'ok'}">${x.qty<=x.min?'Low':'In stock'}</span></td></tr>`).join('')}
+          </tbody></table>
+        </div>
+      </div>`;
+      box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
+        {src:'../../images/business/pharmacy-stock.webp',title:'Pharmacy inventory'},
+        {src:'../../images/business-gallery/pharmacy.webp',title:'Pharmacy counter'},
+        {src:'../../images/business-gallery/retail.webp',title:'Retail shop'}
+      ],{label:'Pharmacy previews'}));
+      box.querySelector('#tog-low').onclick=()=>{lowOnly=!lowOnly;renderBody();};
+    }else if(active==='expiry'){
+      const soon=STOCK.slice().sort((a,b)=>a.exp.localeCompare(b.exp));
+      box.innerHTML=`<div class="sw-panel">
+        <div class="sw-card"><div id="sw-car"></div></div>
+        <div class="sw-card">
+          <h2>Batch expiry alerts</h2>
+          <p>Days remaining calculated dynamically from today (${D.formatDate(today)}).</p>
+          <table><thead><tr><th>Item</th><th>Batch</th><th>Expiry</th><th class="num">Days left</th></tr></thead><tbody>
+          ${soon.map(x=>{const d=D.daysBetween(today,x.exp);return `<tr><td>${D.esc(x.name)}</td><td>${D.esc(x.batch)}</td><td>${D.formatDate(x.exp)}</td><td class="num"><span class="pill ${d<=30?'bad':d<=60?'warn':'ok'}">${d}d</span></td></tr>`;}).join('')}
+          </tbody></table>
+        </div>
+      </div>`;
+      box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
+        {src:'../../images/business/expiry-alerts.webp',title:'Batch expiry alerts'},
+        {src:'../../images/business/pharmacy-stock.webp',title:'Pharmacy inventory'}
+      ],{label:'Expiry alert previews'}));
+    }else if(active==='pos'){
+      const sub=POS_ITEMS.reduce((a,x)=>a+x.price*x.qty,0);
+      const gst=Math.round(sub*0.05);
+      box.innerHTML=`<div class="sw-panel">
+        <div class="sw-card"><div id="sw-car"></div></div>
+        <div class="sw-card">
+          <h2>Interactive POS invoice</h2>
+          <p>Adjust quantities to test instant GST and INR totals.</p>
+          ${POS_ITEMS.map((x,i)=>`<div class="pos-row"><span>${D.esc(x.name)} (${D.formatINR(x.price)})</span><div style="display:flex;align-items:center;gap:8px"><button class="btn light" data-m="${i}" style="min-height:28px;padding:0 10px">−</button><strong>${x.qty}</strong><button class="btn light" data-p="${i}" style="min-height:28px;padding:0 10px">+</button></div></div>`).join('')}
+          <div style="margin-top:14px;font-size:.92rem">
+            <div class="pos-row"><span>Subtotal</span><strong>${D.formatINR(sub)}</strong></div>
+            <div class="pos-row"><span>GST (5% sample)</span><strong>${D.formatINR(gst)}</strong></div>
+            <div class="pos-row" style="font-size:1.05rem;border:0"><strong>Grand Total</strong><strong style="color:#213dff">${D.formatINR(sub+gst)}</strong></div>
+          </div>
+          <button class="btn" id="pos-print" style="width:100%;margin-top:12px;min-height:44px">Preview Printable Bill (PDF)</button>
+        </div>
+      </div>`;
+      box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
+        {src:'../../images/business/billing.webp',title:'Point of sale and billing'},
+        {src:'../../images/business-gallery/retail.webp',title:'Retail counter'}
+      ],{label:'POS previews'}));
+      box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;POS_ITEMS[i].qty=Math.max(0,POS_ITEMS[i].qty-1);renderBody();});
+      box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{POS_ITEMS[+b.dataset.p].qty++;renderBody();});
+      box.querySelector('#pos-print').onclick=()=>D.openPrintDoc('Sample POS Receipt',`<div class="hdr"><h1>Sample Retail Store</h1><span class="tag">${D.formatDate(today)}</span></div><table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Total</th></tr></thead><tbody>${POS_ITEMS.filter(x=>x.qty>0).map(x=>`<tr><td>${D.esc(x.name)}</td><td class="num">${x.qty}</td><td class="num">${D.formatINR(x.price)}</td><td class="num">${D.formatINR(x.price*x.qty)}</td></tr>`).join('')}<tr><td colspan="3" class="num">GST (5%)</td><td class="num">${D.formatINR(gst)}</td></tr><tr class="tot"><td colspan="3" class="num">Grand Total</td><td class="num">${D.formatINR(sub+gst)}</td></tr></tbody></table>`);
+    }else if(active==='orders'){
+      box.innerHTML=`<div class="sw-panel">
+        <div class="sw-card"><div id="sw-car"></div></div>
+        <div class="sw-card">
+          <h2>Order queue</h2>
+          <p>Click a status button to cycle an order’s state.</p>
+          <table><thead><tr><th>Order</th><th>Customer</th><th class="num">Total</th><th>Status</th></tr></thead><tbody>
+          ${ORDERS.map((o,i)=>`<tr><td><strong>${o.id}</strong><div style="font-size:.75rem;color:#545d6e">${D.formatDate(o.date)}</div></td><td>${D.esc(o.cust)}</td><td class="num">${D.formatINR(o.total)}</td><td><button class="pill ${o.status==='Delivered'?'ok':o.status==='Dispatched'?'warn':'bad'}" data-os="${i}">${o.status}</button></td></tr>`).join('')}
+          </tbody></table>
+        </div>
+      </div>`;
+      box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
+        {src:'../../images/business/orders.webp',title:'Order management'},
+        {src:'../../images/business/order-tracking.webp',title:'Order tracking'}
+      ],{label:'Order management previews'}));
+      box.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{
+        const o=ORDERS[+b.dataset.os];
+        o.status=o.status==='Packing'?'Dispatched':o.status==='Dispatched'?'Delivered':'Packing';
+        renderBody();
+      });
+    }else{
+      box.innerHTML=`<div class="sw-panel">
+        <div class="sw-card"><div id="sw-car"></div></div>
+        <div class="sw-card">
+          <h2>Custom business apps &amp; workflows</h2>
+          <p>We tailor booking apps, internal dashboards, staff portals and API integrations around your exact process.</p>
+          <ul style="padding-left:20px;line-height:1.8;font-size:.94rem">
+            <li>Customer booking &amp; appointment apps</li>
+            <li>Live order &amp; delivery tracking</li>
+            <li>Branch-wise sales &amp; inventory dashboards</li>
+            <li>WhatsApp, SMS &amp; payment gateway integrations</li>
+          </ul>
+          <a class="btn" href="https://wa.me/916200232995?text=Hi%20Creation%20Labz!%20I%27d%20like%20to%20discuss%20a%20custom%20business%20application." target="_blank" rel="noopener noreferrer" style="margin-top:14px">Request custom quote</a>
+        </div>
+      </div>`;
+      box.querySelector('#sw-car').appendChild(CLGallery.createCarousel([
+        {src:'../../images/business/booking-app.webp',title:'Mobile booking'},
+        {src:'../../images/business/order-tracking.webp',title:'Order tracking'},
+        {src:'../../images/custom-projects/workspace.webp',title:'Custom software on web and mobile'},
+        {src:'../../images/custom-projects/design.webp',title:'Custom interface design'}
+      ],{label:'Custom app previews'}));
+    }
+  }
+  renderTabs();
+  renderBody();
+});
+</script>
+</body>
+</html>

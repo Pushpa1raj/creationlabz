@@ -1,45 +1,243 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Studio Flora | Creation Labz demo</title>
-<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio Flora — Business Website Demo | Creation Labz</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/lightbox.css">
+<script defer src="assets/demo-dates.js"></script>
+<script defer src="assets/lightbox.js"></script>
 <style>
-:root{--ink:#251f4d;--blue:#3c3384;--muted:#565175;--edge:#d9d4ec;--soft:#f5f3fc;scroll-padding-top:75px}
-h1,h2,h3,.shopname{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400}
-.banner{background:#11162d;color:white;padding:12px 0;font-size:.9rem;position:sticky;top:0;z-index:3}
-.banner div,.shopnav,.shopnav div{display:flex;gap:20px;align-items:center;justify-content:space-between}
+:root{--ink:#251f4d;--blue:#3c3384;--muted:#565175;--edge:#d9d4ec;--soft:#f5f3fc;scroll-padding-top:78px}
+h1,h2,h3,.shopname{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:400}
+.banner{background:#11162d;color:#fff;padding:10px 0;font-size:.84rem;position:sticky;top:0;z-index:20}
+.banner .wrap,.shopnav,.shopnav div{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .banner a{text-decoration:underline;text-underline-offset:4px}
-.shopnav{padding:26px 0}.shopname{font-size:1.8rem}.shopnav div{gap:30px}
-.cover{background:#2b2459;color:white;overflow:hidden;display:grid;grid-template-columns:45% 55%;border-radius:22px}
-.cover div{padding:clamp(32px,4vw,66px);align-self:center}
-.cover img{height:100%;width:100%;object-fit:cover;object-position:center 22%}.cover h1{font-size:clamp(3rem,5vw,5.3rem);text-wrap:balance;line-height:1.03}.cover p{color:#e7e4f8;margin:20px 0 26px}
-.cover .btn{background:#e9e5ff;color:var(--ink)}.split{align-items:start;gap:6%}.block{padding-block:70px}h2{font-size:clamp(2.25rem,3.4vw,3.5rem)}h3{font-size:1.7rem}
-details{padding-block:17px}details:first-child{padding-top:12px}.notice{display:block;font-size:.87rem;font-weight:bold;color:#5447a6;margin-bottom:8px}
-#book{padding:28px;background:white;border-radius:18px}
-li{padding-bottom:12px;line-height:1.6}ul{padding-left:21px}#services .btn:hover{background:#272060}footer{color:var(--ink);justify-content:space-between}footer a{text-decoration:underline}
-@media(max-width:840px){.cover{grid-template-columns:1fr}.cover img{aspect-ratio:1.7}.shopnav{align-items:start;gap:14px;flex-direction:column}.shopnav div:not(.shopname){font-size:.95rem;gap:18px}.split{gap:26px}.block{padding-block:42px}.banner{font-size:.81rem}.banner a{white-space:nowrap}.cover div{padding:27px}.cover h1{font-size:2.8rem}#book{padding:20px}}
-</style></head>
+.shopnav{padding:22px 0}.shopname{font-size:1.75rem}.shopnav div{gap:24px}
+.cover{background:#2b2459;color:#fff;overflow:hidden;display:grid;grid-template-columns:46% 54%;border-radius:22px}
+.cover-copy{padding:clamp(28px,4vw,58px);align-self:center}
+.cover img{height:100%;width:100%;object-fit:cover;aspect-ratio:3/2;display:block}
+.cover h1{font-size:clamp(2.4rem,4.6vw,4.3rem);line-height:1.05;text-wrap:balance}
+.cover p{color:#e7e4f8;margin:18px 0 24px}
+.cover .btn{background:#e9e5ff;color:var(--ink);min-height:46px;padding:0 22px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+.filter-bar button{padding:8px 18px;border-radius:99px;border:1px solid var(--edge);background:#fff;font-size:.9rem;font-weight:500;color:var(--muted)}
+.filter-bar button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{background:#fff;border:1px solid var(--edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.prod img{width:100%;aspect-ratio:3/2;object-fit:cover;cursor:zoom-in}
+.prod-b{padding:18px;display:flex;flex-direction:column;flex:1;gap:6px}
+.prod-b h3{font-size:1.25rem}
+.prod-b p{font-size:.9rem}
+.prod-price{font-weight:700;color:var(--blue);font-size:1.05rem;font-variant-numeric:tabular-nums;margin-top:4px}
+.prod-actions{margin-top:auto;padding-top:10px;display:flex;gap:8px}
+.prod-actions .btn{min-height:38px;padding:0 14px;font-size:.86rem;flex:1}
+.track-card{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:24px}
+.steps-line{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.step-dot{padding:10px;border-radius:12px;background:#f4f2fa;border:1px solid var(--edge);font-size:.82rem;text-align:center;color:var(--muted)}
+.step-dot.done{background:#ece8ff;border-color:#9e92e6;color:#251f4d;font-weight:700}
+#book{padding:26px;background:#fff;border-radius:18px;border:1px solid var(--edge)}
+@media(max-width:900px){.cat-grid{grid-template-columns:1fr 1fr}.cover{grid-template-columns:1fr}.steps-line{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cat-grid{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
-<div class="banner"><div class="wrap"><span>Fictional business demo</span><a href="index.html#business-demo">Back to Creation Labz</a></div></div>
+<div class="banner"><div class="wrap">
+  <span><strong>DEMO MODE</strong> · Fictional business website (Studio Flora)</span>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <a href="demo/software/">Business Software Previews</a>
+    <a href="index.html#business-demo">Back to Creation Labz</a>
+  </div>
+</div></div>
+
 <main>
-<div class="wrap shopnav"><div class="shopname">Studio Flora</div><div><a href="#updates">Updates</a><a href="#services">Services</a><a href="#book">Book</a></div></div>
-<section class="cover wrap"><div><h1>Flowers for every occasion.</h1><p>Browse our arrangements, check store timings and request a custom bouquet or event booking.</p><a class="btn" href="#services">Explore services</a></div><img src="studio.jpg" alt="Florist holding a freshly wrapped bouquet inside Studio Flora" width="1248" height="832"></section>
-<section class="wrap split block" id="updates"><h2>Latest updates</h2><div>
-<details open><summary><span><span class="notice">8 January 2027</span>Same-day bouquet delivery window</span></summary><p>Order before 2 pm for same-day delivery across Kolkata. Evening hand-tied bouquets are also available for walk-in pickup at the studio.</p></details>
-<details><summary><span><span class="notice">5 January 2027</span>Wedding &amp; event bookings open</span></summary><p>Reserve a floral consultation for spring weddings, receptions and intimate gatherings. Bring colour swatches or venue photos to plan the palette together.</p></details>
-<details><summary><span><span class="notice">2 January 2027</span>Studio opening hours</span></summary><p>We’re open Tuesday to Sunday from 10 am to 8 pm. Closed on Mondays for fresh market sourcing and prep.</p></details></div></section>
-<section id="services" class="soft"><div class="wrap block split"><div><h2>Popular services</h2><p>Choose from everyday arrangements or plan a custom order with our florists.</p><ul><li>Seasonal hand-tied bouquets</li><li>Birthday and anniversary hampers</li><li>Weekly office and café stems</li><li>Wedding and festive floral styling</li></ul><p>Pickup and consultations are open Tuesday to Sunday, 10 am to 8 pm.</p></div>
-<div id="book"><h3>Booking enquiry</h3><p style="font-size:.94rem;margin-top:10px">Use sample details only. This form sends and saves nothing.</p>
-<form><label>Your name<input required name="customer" maxlength="60" placeholder="Sample customer" pattern=".*\S.*" autocomplete="off"></label>
-<label>Service<select name="service"><option>Seasonal hand-tied bouquet</option><option>Birthday or anniversary hamper</option><option>Weekly office or café stems</option><option>Wedding or event styling</option></select></label>
-<label>Sample mobile number<input name="phone" type="tel" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="0000000000" autocomplete="off"></label>
-<button class="btn">Preview booking</button></form>
-<div id="preview" hidden><p aria-live="polite" style="margin:20px 0;overflow-wrap:anywhere"></p><button class="btn">Edit details</button></div></div>
-</div></section></main>
-<footer class="wrap"><span>Sample website by Creation Labz</span><a href="index.html">Visit Creation Labz</a></footer>
+  <div class="wrap shopnav">
+    <div class="shopname">Studio Flora</div>
+    <div><a href="#catalogue">Catalogue</a><a href="#track">Order Status</a><a href="#updates">Updates</a><a href="#book">Book</a></div>
+  </div>
+
+  <section class="cover wrap">
+    <div class="cover-copy">
+      <h1>Flowers for every occasion.</h1>
+      <p>Browse our arrangements with live category filters, check sample order status and request a bouquet or event booking.</p>
+      <div class="actions">
+        <a class="btn" href="#catalogue">Browse catalogue</a>
+        <a class="btn light" href="#track" style="background:transparent;color:#fff;border-color:#ffffff55;min-height:46px;padding:0 18px">Track order</a>
+      </div>
+    </div>
+    <img src="images/business-gallery/florist.webp" alt="Florist arranging flowers inside Studio Flora" width="750" height="500">
+  </section>
+
+  <section id="catalogue" class="wrap block">
+    <h2>Product catalogue</h2>
+    <p style="margin-top:8px">Tap any image to zoom. Click Book to pre-fill the enquiry form below.</p>
+    <div class="filter-bar" role="group" aria-label="Filter catalogue">
+      <button aria-pressed="true" data-cat="All">All</button>
+      <button aria-pressed="false" data-cat="Bouquets">Bouquets</button>
+      <button aria-pressed="false" data-cat="Hampers">Hampers</button>
+      <button aria-pressed="false" data-cat="Events">Events</button>
+      <button aria-pressed="false" data-cat="Subscriptions">Subscriptions</button>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </section>
+
+  <section id="track" class="soft"><div class="wrap block">
+    <h2>Order status preview</h2>
+    <p style="margin-top:8px;max-width:42em">Try fictional sample IDs <strong>SF-1042</strong> or <strong>SF-1048</strong> to see how customers track bouquet orders.</p>
+    <div class="track-card" style="margin-top:20px">
+      <form id="track-form" style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="track-in" value="SF-1042" placeholder="Enter order ID (e.g. SF-1042)" style="margin:0;flex:1;min-width:220px">
+        <button class="btn" type="submit" style="min-height:46px">Check status</button>
+      </form>
+      <div id="track-out" style="margin-top:16px"></div>
+    </div>
+  </div></section>
+
+  <section class="wrap split block" id="updates" style="align-items:start">
+    <div>
+      <h2>Latest updates</h2>
+      <p style="margin-top:10px">Dates generated dynamically in IST (Asia/Kolkata).</p>
+      <div id="sf-gallery" style="margin-top:22px"></div>
+    </div>
+    <div id="sf-updates"></div>
+  </section>
+
+  <section id="services" class="soft"><div class="wrap block split" style="align-items:start">
+    <div>
+      <h2>Popular services</h2>
+      <p style="margin-top:10px">Choose everyday arrangements or plan a custom order with our florists.</p>
+      <ul style="padding-left:20px;line-height:1.8;margin-top:12px">
+        <li>Seasonal hand-tied bouquets</li>
+        <li>Birthday and anniversary hampers</li>
+        <li>Weekly office and café stems</li>
+        <li>Wedding and festive floral styling</li>
+      </ul>
+      <p style="font-size:.94rem">Tuesday to Sunday, 10 am to 8 pm · Salt Lake, Kolkata.</p>
+    </div>
+    <div id="book">
+      <h3 style="font-size:1.55rem">Booking enquiry</h3>
+      <p style="font-size:.9rem;margin:8px 0 12px">Sample details only — sends and saves nothing.</p>
+      <form id="book-form">
+        <label>Your name<input required name="customer" maxlength="60" placeholder="Sample customer" pattern=".*\S.*"></label>
+        <label>Product or service<select name="service" id="book-sel">
+          <option>Marigold &amp; Rose Hand-Tied Bouquet</option>
+          <option>Sunlit Lily Celebration Bouquet</option>
+          <option>Artisanal Gift Hamper</option>
+          <option>Weekly Café Stem Subscription</option>
+          <option>Wedding &amp; Festive Styling</option>
+        </select></label>
+        <label>Preferred date<input type="date" name="date" id="book-date" required></label>
+        <label>Sample mobile number<input name="phone" type="tel" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="0000000000"></label>
+        <button class="btn" style="width:100%;margin-top:8px">Preview booking</button>
+      </form>
+      <div id="preview" hidden>
+        <p aria-live="polite" style="background:#f5f3fc;padding:14px;border-radius:12px;margin:16px 0"></p>
+        <button class="btn" id="edit-btn" style="width:100%">Edit details</button>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="wrap" style="color:var(--ink);justify-content:space-between">
+  <span>© <span data-year></span> Studio Flora (Fictional Demo by Creation Labz)</span>
+  <div style="display:flex;gap:18px;flex-wrap:wrap">
+    <a href="demo/software/" style="text-decoration:underline">Software Previews</a>
+    <a href="index.html" style="text-decoration:underline">Creation Labz</a>
+  </div>
+</footer>
+
 <script>
-const f=document.querySelector('form'),view=document.querySelector('#preview');
-f.onsubmit=e=>{e.preventDefault();const fields=new FormData(f);view.hidden=false;f.hidden=true;view.querySelector('p').textContent=fields.get('customer')+' requested '+fields.get('service').toLowerCase()+'. Studio Flora would call the number ending in '+fields.get('phone').slice(-4)+'. This is a preview only.';view.querySelector('button').focus()};
-view.querySelector('button').onclick=()=>{view.hidden=true;f.hidden=false;f.elements.customer.focus()};
-</script></body></html>
+document.addEventListener('DOMContentLoaded',()=>{
+  const D=CLDates, today=D.todayISO();
+  const bd=document.getElementById('book-date'); bd.min=today; bd.value=D.addDaysISO(today,2);
+
+  const PRODUCTS=[
+    {name:'Marigold & Rose Hand-Tied Bouquet',cat:'Bouquets',price:950,img:'images/business-gallery/bouquet.webp',desc:'Freshly wrapped seasonal stems tied with jute ribbon for everyday gifting.'},
+    {name:'Sunlit Lily Celebration Bouquet',cat:'Bouquets',price:1450,img:'images/business-gallery/florist.webp',desc:'White lilies, pastel roses and eucalyptus arranged for birthdays and dinners.'},
+    {name:'Artisanal Gift Hamper',cat:'Hampers',price:2200,img:'images/business/florist-catalogue.webp',desc:'Mini flower wrap paired with hand-poured candle and greeting card.'},
+    {name:'Weekly Café Stem Subscription',cat:'Subscriptions',price:3200,img:'images/business/florist-home.webp',desc:'Four fresh vase refreshes every month tailored to your table palette.'},
+    {name:'Wedding & Festive Styling',cat:'Events',price:18000,img:'images/business-gallery/bouquet.webp',desc:'Custom mandap, entrance and table florals planned from your moodboard.'},
+    {name:'Corporate Desk Florals',cat:'Subscriptions',price:4800,img:'images/business-gallery/florist.webp',desc:'Weekly reception blooms with complimentary ceramic vase rotation.'}
+  ];
+
+  let activeCat='All';
+  function renderCat(){
+    const list=activeCat==='All'?PRODUCTS:PRODUCTS.filter(p=>p.cat===activeCat);
+    const grid=document.getElementById('cat-grid');
+    grid.innerHTML=list.map((p,i)=>`
+      <article class="prod">
+        <img src="${p.img}" alt="${D.esc(p.name)}" loading="lazy" data-zoom="${i}">
+        <div class="prod-b">
+          <span style="font-size:.76rem;font-weight:700;color:var(--blue);text-transform:uppercase">${D.esc(p.cat)}</span>
+          <h3>${D.esc(p.name)}</h3>
+          <p>${D.esc(p.desc)}</p>
+          <div class="prod-price">${D.formatINR(p.price)}</div>
+          <div class="prod-actions">
+            <button class="btn" data-book="${D.esc(p.name)}">Book</button>
+            <button class="btn light" data-info="${D.esc(p.name)}">Details</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+    grid.querySelectorAll('[data-zoom]').forEach(im=>im.onclick=()=>CLGallery.openLightbox(list.map(x=>({src:x.img,title:x.name,note:'Sample product preview'})),+im.dataset.zoom));
+    grid.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{
+      const sel=document.getElementById('book-sel');
+      if(![...sel.options].some(o=>o.value===b.dataset.book)){const o=new Option(b.dataset.book,b.dataset.book);sel.add(o);}
+      sel.value=b.dataset.book;
+      document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    });
+    grid.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{
+      const p=PRODUCTS.find(x=>x.name===b.dataset.info);
+      CLGallery.openLightbox([{src:p.img,title:`${p.name} — ${D.formatINR(p.price)}`,note:p.desc}],0);
+    });
+  }
+  renderCat();
+  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{
+    activeCat=b.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.cat===activeCat)));
+    renderCat();
+  });
+
+  const ORDERS={
+    'SF-1042':{item:'Marigold & Rose Hand-Tied Bouquet',date:today,step:2,note:'Out for afternoon delivery in Salt Lake.'},
+    'SF-1048':{item:'Artisanal Gift Hamper',date:D.addDaysISO(today,-1),step:3,note:'Delivered and signed at reception.'}
+  };
+  function renderTrack(code){
+    const o=ORDERS[String(code||'').trim().toUpperCase()];
+    const out=document.getElementById('track-out');
+    if(!o){out.innerHTML='<p style="color:#a32020;font-size:.9rem">Try sample IDs <strong>SF-1042</strong> or <strong>SF-1048</strong>.</p>';return;}
+    const steps=['Order confirmed','Being arranged','Out for delivery','Delivered'];
+    out.innerHTML=`<strong>${D.esc(code.toUpperCase())}</strong> · ${D.esc(o.item)} <small style="color:var(--muted)">(${D.formatDate(o.date)})</small><p style="font-size:.9rem;margin-top:4px">${D.esc(o.note)}</p><div class="steps-line">${steps.map((s,i)=>`<div class="step-dot${i<=o.step?' done':''}">${s}</div>`).join('')}</div>`;
+  }
+  renderTrack('SF-1042');
+  document.getElementById('track-form').onsubmit=e=>{e.preventDefault();renderTrack(document.getElementById('track-in').value);};
+
+  document.getElementById('sf-gallery').appendChild(CLGallery.createCarousel([
+    {src:'images/business/florist-home.webp',title:'Florist homepage'},
+    {src:'images/business/florist-catalogue.webp',title:'Bouquet catalogue'},
+    {src:'images/business-gallery/bouquet.webp',title:'Seasonal bouquet'},
+    {src:'images/business-gallery/florist.webp',title:'Flower shop'}
+  ],{label:'Studio Flora website previews'}));
+
+  const updates=[
+    {date:D.addDaysISO(today,-1),title:'Same-day bouquet delivery window',body:'Order before 2 pm for same-day delivery across Kolkata. Walk-in pickup is open until 8 pm.'},
+    {date:D.addDaysISO(today,-5),title:'Wedding & festive bookings open',body:'Book a consultation with swatches or venue photos to plan your floral palette.'},
+    {date:D.addDaysISO(today,-12),title:'Studio opening hours',body:'Open Tuesday to Sunday, 10 am to 8 pm. Closed Mondays for fresh market sourcing.'}
+  ];
+  document.getElementById('sf-updates').innerHTML=updates.map((u,i)=>`<details${i===0?' open':''}><summary><span><span style="display:block;font-size:.8rem;color:#5447a6;margin-bottom:4px">${D.formatDate(u.date)}</span>${D.esc(u.title)}</span></summary><p style="margin-top:8px;font-size:.94rem">${D.esc(u.body)}</p></details>`).join('');
+
+  const f=document.getElementById('book-form'), view=document.getElementById('preview');
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const fd=new FormData(f);
+    f.hidden=true;view.hidden=false;
+    view.querySelector('p').textContent=`Demo confirmation: ${fd.get('customer')} requested "${fd.get('service')}" for ${D.formatDate(fd.get('date'))}. Studio Flora would call the number ending in ${String(fd.get('phone')).slice(-4)}. No real booking was saved.`;
+  };
+  document.getElementById('edit-btn').onclick=()=>{view.hidden=true;f.hidden=false;};
+});
+</script>
+</body>
+</html>
