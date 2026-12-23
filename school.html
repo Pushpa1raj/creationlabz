@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Meadowbrook School | Creation Labz demo</title>
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<style>
+:root{--ink:#103f35;--blue:#125342;--muted:#425e57;--edge:#c8d9cb;--soft:#f4f7ef;scroll-padding-top:75px}
+h1,h2,h3,.schoolname{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400}
+.banner{background:#11162d;color:white;padding:12px 0;font-size:.9rem;position:sticky;top:0;z-index:3}
+.banner div,.schoolnav,.schoolnav div{display:flex;gap:20px;align-items:center;justify-content:space-between}
+.banner a{text-decoration:underline;text-underline-offset:4px}
+.schoolnav{padding:26px 0}.schoolname{font-size:1.8rem}.schoolnav div{gap:30px}
+.cover{background:#113f33;color:white;overflow:hidden;display:grid;grid-template-columns:45% 55%;border-radius:22px}
+.cover div{padding:clamp(32px,4vw,66px);align-self:center}
+.cover img{height:100%;width:100%;object-fit:cover}.cover h1{font-size:clamp(3rem,5vw,5.3rem);text-wrap:balance;line-height:1.03}.cover p{color:#e0ede8;margin:20px 0 26px}
+.cover .btn{background:#f4d487;color:var(--ink)}.split{align-items:start;gap:6%}.block{padding-block:70px}h2{font-size:clamp(2.25rem,3.4vw,3.5rem)}h3{font-size:1.7rem}
+details{padding-block:17px}details:first-child{padding-top:12px}.notice{display:block;font-size:.87rem;font-weight:bold;color:#346944;margin-bottom:8px}
+#apply{padding:28px;background:white;border-radius:18px}
+li{padding-bottom:12px;line-height:1.6}ul{padding-left:21px}#admissions .btn:hover{background:#12382c}footer{color:var(--ink);justify-content:space-between}footer a{text-decoration:underline}
+@media(max-width:840px){.cover{grid-template-columns:1fr}.cover img{aspect-ratio:1.7}.schoolnav{align-items:start;gap:14px;flex-direction:column}.schoolnav div:not(.schoolname){font-size:.95rem;gap:18px}.split{gap:26px}.block{padding-block:42px}.banner{font-size:.81rem}.banner a{white-space:nowrap}.cover div{padding:27px}.cover h1{font-size:2.8rem}#apply{padding:20px}}
+</style></head>
+<body>
+<div class="banner"><div class="wrap"><span>Fictional school demo</span><a href="index.html#demo">Back to Creation Labz</a></div></div>
+<main>
+<div class="wrap schoolnav"><div class="schoolname">Meadowbrook School</div><div><a href="#notices">Notices</a><a href="#admissions">Admissions</a><a href="#apply">Enquire</a></div></div>
+<section class="cover wrap"><div><h1>Learning starts with curiosity.</h1><p>Explore our school, read the latest notices and plan your child’s first day here.</p><a class="btn" href="#admissions">Admissions 2027–28</a></div><img src="campus.webp" alt="Illustration of school friends in a sunlit courtyard"></section>
+<section class="wrap split block" id="notices"><h2>Notice board</h2><div>
+<details open><summary><span><span class="notice">8 January 2027</span>Admissions open for Nursery to Class VIII</span></summary><p>Families can enquire about the 2027–28 session until 15 February. The checklist below explains what to bring for a campus visit.</p></details>
+<details><summary><span><span class="notice">5 January 2027</span>Open house for new families</span></summary><p>Join us on 16 January from 10 am to noon for a tour of the library and classrooms. Meet the teachers in the main auditorium.</p></details>
+<details><summary><span><span class="notice">2 January 2027</span>Winter school timings</span></summary><p>Classes begin at 8:30 am through January. Students should reach the assembly ground by 8:20 am.</p></details></div></section>
+<section id="admissions" class="soft"><div class="wrap block split"><div><h2>Admission checklist</h2><p>Bring these documents when you visit the school office.</p><ul><li>Child’s birth certificate</li><li>Two recent photographs</li><li>Proof of address</li><li>Previous report card for Class II and above</li></ul><p>Office hours are Monday to Friday, 9 am to 2 pm.</p></div>
+<div id="apply"><h3>Admission enquiry</h3><p style="font-size:.94rem;margin-top:10px">Use sample details only. This form sends and saves nothing.</p>
+<form><label>Parent or guardian<input required name="parent" maxlength="60" placeholder="Sample parent" pattern=".*\S.*" autocomplete="off"></label>
+<label>Class<select name="grade"><option>Nursery</option><option>KG</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option></select></label>
+<label>Sample mobile number<input name="phone" type="tel" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="0000000000" autocomplete="off"></label>
+<button class="btn">Preview enquiry</button></form>
+<div id="preview" hidden><p aria-live="polite" style="margin:20px 0;overflow-wrap:anywhere"></p><button class="btn">Edit details</button></div></div>
+</div></section></main>
+<footer class="wrap"><span>Sample website by Creation Labz</span><a href="index.html">Visit Creation Labz</a></footer>
+<script>
+const f=document.querySelector('form'),view=document.querySelector('#preview');
+f.onsubmit=e=>{e.preventDefault();const fields=new FormData(f);view.hidden=false;f.hidden=true;view.querySelector('p').textContent=fields.get('parent')+' requested details for '+fields.get('grade')+'. The school office would call the number ending in '+fields.get('phone').slice(-4)+'. This is a preview only.';view.querySelector('button').focus()};
+view.querySelector('button').onclick=()=>{view.hidden=true;f.hidden=false;f.elements.parent.focus()};
+</script></body></html>
