@@ -62,7 +62,7 @@ const PACKAGES=[
     included:['Mobile responsive standard layout','Homepage, About & school information','Contact details, office timings & Google Maps','Click-to-call & WhatsApp enquiry button','Static content setup'],
     excluded:'Excludes dynamic notice board, CMS panel, domain/hosting renewals and third-party API fees.',
     demoLabel:'Basic demo',
-    demoHref:'/demo/school-basic'
+    demoHref:'/school-basic'
   },
   {
     name:'Premium Website',
@@ -81,7 +81,7 @@ const PACKAGES=[
     included:['Everything in Basic Website','Custom premium UI & smooth animations','Online admission enquiry & management','Dynamic notice board, events & gallery','Faculty directory & download centre','Staff CMS panel & SEO configuration'],
     excluded:'Excludes ERP modules, Android app, domain/hosting renewals and SMS/WhatsApp credits.',
     demoLabel:'Premium demo',
-    demoHref:'/demo/school-premium'
+    demoHref:'/school'
   },
   {
     name:'Website + ERP',
@@ -214,7 +214,7 @@ const OFFERS=[
       thumb:'/images/business/florist-home.webp',
       alt:'Studio Flora business website homepage preview',
       demoLabel:'Open Studio Flora demo',
-      demoHref:'/demo/business',
+      demoHref:'/business',
       pkg:'Basic Website',
       features:['Service or product catalogue with category filters','Appointment or enquiry preview forms','WhatsApp and click-to-call integration','Fast mobile-first layouts'],
       gallery:[
@@ -450,7 +450,7 @@ const CMP={
     amc:'₹2,999/year maintenance',
     sub:'Best for schools needing a clean online presence.',
     demoLabel:'View Basic Demo',
-    demoHref:'/demo/school-basic',
+    demoHref:'/school-basic',
     items:[
       ['Mobile responsive design',false],
       ['Standard website layout',false],
@@ -472,7 +472,7 @@ const CMP={
     amc:'₹4,999/year maintenance',
     sub:'Everything in Basic, plus dynamic admissions & editing.',
     demoLabel:'View Premium Demo',
-    demoHref:'/demo/school-premium',
+    demoHref:'/school',
     items:[
       ['Everything included in Basic Website',false],
       ['Custom premium UI design',true],

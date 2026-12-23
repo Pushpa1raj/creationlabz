@@ -712,7 +712,7 @@
   function renderNotices(view,actions){
     actions.innerHTML=`<button class="btn sec" data-preview="images/school-modules/notice-sender.webp">Concept UI</button><button class="btn" id="new-n">+ New notice</button>`;
     const st=S.get();
-    view.innerHTML=`<div class="card"><p style="font-size:13px;color:#545d6e;margin-bottom:12px">Published notices automatically appear on the <a href="/demo/school-premium#notices" style="color:#213dff;text-decoration:underline">Premium School Website Demo</a> and Parent App. Publication dates are capped at today.</p>
+    view.innerHTML=`<div class="card"><p style="font-size:13px;color:#545d6e;margin-bottom:12px">Published notices automatically appear on the <a href="/school#notices" style="color:#213dff;text-decoration:underline">Premium School Website Demo</a> and Parent App. Publication dates are capped at today.</p>
       <div class="tbl-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
       ${st.notices.map(n=>`<tr>
         <td><strong>${esc(n.title)}</strong><div style="font-size:12px;color:#545d6e">${esc(n.audience)}</div></td>

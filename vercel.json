@@ -7,14 +7,17 @@
     { "source": "/apps", "destination": "/demo/apps", "permanent": true },
     { "source": "/apps/", "destination": "/demo/apps", "permanent": true },
     { "source": "/software", "destination": "/demo/software", "permanent": true },
-    { "source": "/software/", "destination": "/demo/software", "permanent": true }
+    { "source": "/software/", "destination": "/demo/software", "permanent": true },
+    { "source": "/demo/school-premium", "destination": "/school", "permanent": true },
+    { "source": "/demo/school-premium/", "destination": "/school", "permanent": true },
+    { "source": "/demo/school-basic", "destination": "/school-basic", "permanent": true },
+    { "source": "/demo/school-basic/", "destination": "/school-basic", "permanent": true },
+    { "source": "/demo/business", "destination": "/business", "permanent": true },
+    { "source": "/demo/business/", "destination": "/business", "permanent": true }
   ],
   "rewrites": [
     { "source": "/demo/erp", "destination": "/demo/erp/index.html" },
     { "source": "/demo/apps", "destination": "/demo/apps/index.html" },
-    { "source": "/demo/software", "destination": "/demo/software/index.html" },
-    { "source": "/demo/school-basic", "destination": "/school-basic.html" },
-    { "source": "/demo/school-premium", "destination": "/school.html" },
-    { "source": "/demo/business", "destination": "/business.html" }
+    { "source": "/demo/software", "destination": "/demo/software/index.html" }
   ]
 }
